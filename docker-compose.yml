@@ -1,0 +1,96 @@
+# Moteur de recherche d'offres de stage : tout démarre avec `docker compose up`.
+#
+# Deux blocs, un par personne : chacun ne modifie que le sien.
+#   - Bloc Célya : mongo, redis, scraper
+#   - Bloc Aaron : elasticsearch, indexer, api, front
+#
+# Chaque variable a une valeur par défaut (${VAR:-défaut}) : aucun fichier .env n'est nécessaire.
+# Les versions des images sont figées pour que les deux machines fassent tourner exactement la même chose.
+
+name: internship-search
+
+services:
+
+  # ===================================================================
+  # Bloc Célya : collecte et stockage
+  # ===================================================================
+
+  mongo:
+    image: mongo:8.0.40
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  redis:
+    image: redis:7.4.12
+    restart: unless-stopped
+    # appendonly : les URLs déjà vues survivent à un redémarrage.
+    # volatile-lru : quand la mémoire est pleine, Redis n'efface que les clés qui ont une durée de vie
+    # (le cache des recherches), jamais crawl:seen:* ni index:last_sync qui n'expirent pas.
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - volatile-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # scraper : ajouté par Célya (tâche C8).
+  #   Variables : MONGO_URI, MONGO_DB, REDIS_URL, CRAWL_INTERVAL_HOURS, CRAWL_MAX_PAGES,
+  #               DOWNLOAD_DELAY, SCRAPER_USER_AGENT, MIN_FILL_RATE, LOG_LEVEL
+
+  # ===================================================================
+  # Bloc Aaron : recherche et application
+  # ===================================================================
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+    restart: unless-stopped
+    environment:
+      # Un seul nœud : pas de recherche d'autres nœuds au démarrage.
+      - discovery.type=single-node
+      # Pas d'authentification ni de TLS : projet local, non exposé sur Internet.
+      - xpack.security.enabled=false
+      # Mémoire Java limitée à 512 Mo pour tenir sur un ordinateur portable (risque R6).
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+      # Sur un disque presque plein, Elasticsearch passerait l'index en lecture seule : on désactive ce seuil.
+      - cluster.routing.allocation.disk.threshold_enabled=false
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 30s
+
+  # indexer : ajouté par Aaron (tâches A2, A3).
+  #   Variables : MONGO_URI, MONGO_DB, REDIS_URL, ES_URL, ES_INDEX_ALIAS, SYNC_INTERVAL_SECONDS, LOG_LEVEL
+  # api : ajouté par Aaron (tâche A6).
+  #   Variables : MONGO_URI, MONGO_DB, REDIS_URL, ES_URL, ES_INDEX_ALIAS, CACHE_TTL_SECONDS, LOG_LEVEL
+  # front : ajouté par Aaron (tâche A8), publié sur le port ${FRONT_PORT:-8080}.
+
+volumes:
+  mongo_data:
+  redis_data:
+  es_data:

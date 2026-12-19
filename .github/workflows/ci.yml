@@ -1,0 +1,65 @@
+# Un seul workflow, trois jobs toujours lancés : contrats, collecte, recherche.
+# Aucun job n'accède aux sites réels : les tests utilisent des pages et des offres fictives.
+#
+# Convention pour chaque partie : un dossier avec, s'il y a lieu, requirements.txt et des tests pytest.
+#   contrats  -> contracts/          (Célya, K2)
+#   collecte  -> ingestion/          (Célya)
+#   recherche -> search/             (Aaron)
+# Tant qu'un dossier n'existe pas encore, son job passe en le signalant.
+
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  contrats:
+    name: contrats
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: docker-compose.yml valide sans fichier .env
+        run: docker compose config --quiet
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests des contrats
+        run: ./.github/run_tests.sh contracts
+
+  collecte:
+    name: collecte
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests de la collecte
+        run: ./.github/run_tests.sh ingestion
+
+  recherche:
+    name: recherche
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Tests de la recherche
+        run: ./.github/run_tests.sh search
