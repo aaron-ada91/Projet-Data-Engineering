@@ -1,0 +1,241 @@
+[
+  {
+    "schema_version": 1,
+    "offer_id": "284e460937cc77dee7d201f7c83c1f4597d64cb53427562a556e3dcedc75190a",
+    "title": "",
+    "company": null,
+    "description": "Join Nova Data as a Data Analyst in Paris. You will contribute to data projects using python, sql, power bi and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Paris",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": null,
+    "start_date": null,
+    "salary_monthly_eur": null,
+    "skills": [
+      "power bi",
+      "python",
+      "sql"
+    ],
+    "published_at": "2026-12-01",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0001",
+        "url": "https://example.org/offres/MOCK-0001",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "ae180084a6006cfca6e09c3f87bae83a8ae87cd299fa11ba0a8225053ecedac2",
+    "title": "Stage Data Scientist (H/F)",
+    "company": "Nova Data",
+    "description": "Stage Data",
+    "city": "Lyon",
+    "remote": "partial",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 725,
+    "skills": [
+      "pandas",
+      "python",
+      "scikit-learn"
+    ],
+    "published_at": "2026-12-02",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0002",
+        "url": "https://example.org/offres/MOCK-0002",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "6b0dee224c94067d208e39598721840ba39ad5ae06b6c748ab3dc69ceb788f1d",
+    "title": "Stage Data Engineer (H/F)",
+    "company": "Nova Data",
+    "description": "Rejoignez Nova Data à Nantes pour une mission de Data Engineer. Vous participerez à des projets Data et IA en utilisant python, sql, spark. Vous contribuerez également à la qualité des données.",
+    "city": "Nantes",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 750,
+    "skills": [
+      "python",
+      "spark",
+      "sql"
+    ],
+    "published_at": "19/12/2026",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0003",
+        "url": "https://example.org/offres/MOCK-0003",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "d9bf73a7c9132894332e0200c4d77da195f1e6cff29656c7aaab4ce13d97fc42",
+    "title": "Stage Machine Learning Engineer (H/F)",
+    "company": "Nova Data",
+    "description": "Rejoignez Nova Data à Toulouse pour une mission de Machine Learning Engineer. Vous participerez à des projets Data et IA en utilisant python, pytorch, docker. Vous contribuerez également à la qualité des données.",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 775,
+    "skills": [
+      "docker",
+      "python",
+      "pytorch"
+    ],
+    "published_at": "2026-12-04",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0004",
+        "url": "https://example.org/offres/MOCK-0004",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "fe0662cabe788fb5ce44db803127fc84f02a923bd1dca6156b454df4029a50fc",
+    "title": "Stage AI Engineer (H/F)",
+    "company": "Nova Data",
+    "description": "Join Nova Data as a AI Engineer in Bordeaux. You will contribute to data projects using python, llm, rag and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Bordeaux",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": "1000 euros",
+    "skills": [
+      "llm",
+      "python",
+      "rag"
+    ],
+    "published_at": "2026-12-05",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0005",
+        "url": "https://example.org/offres/MOCK-0005",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "69b27a19519014512e0f2f80b99115b1213e8ceb5fde73c0bde38057ac94b988",
+    "title": "Stage MLOps Engineer (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Paris pour une mission de MLOps Engineer. Vous participerez à des projets Data et IA en utilisant docker, kubernetes, mlflow. Vous contribuerez également à la qualité des données.",
+    "city": "Paris",
+    "remote": "sometimes",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": null,
+    "skills": [
+      "docker",
+      "kubernetes",
+      "mlflow"
+    ],
+    "published_at": "2026-12-06",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0006",
+        "url": "https://example.org/offres/MOCK-0006",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "46b408f4047860870daee77405415a02aa51dee42890cc05ee65100505060fac",
+    "title": "Stage BI Analyst (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Lyon pour une mission de BI Analyst. Vous participerez à des projets Data et IA en utilisant sql, excel, power bi. Vous contribuerez également à la qualité des données.",
+    "city": "Lyon",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": null,
+    "salary_monthly_eur": 850,
+    "skills": [
+      "python",
+      "python"
+    ],
+    "published_at": "2026-12-07",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0007",
+        "url": "https://example.org/offres/MOCK-0007",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "963c26594b84a1eddd40e84f17d0ffb6a649806af88344fee7056b911e2a5c98",
+    "title": "Stage Statisticien (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Nantes pour une mission de Statisticien. Vous participerez à des projets Data et IA en utilisant r, python, statistics. Vous contribuerez également à la qualité des données.",
+    "city": "Nantes",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": null,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 875,
+    "skills": [
+      "python",
+      "r",
+      "statistics"
+    ],
+    "published_at": "2026-12-08",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0008",
+        "url": "https://example.org/offres/MOCK-0008",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z",
+    "unexpected_field": true
+  }
+]

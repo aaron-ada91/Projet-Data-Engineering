@@ -1,0 +1,1202 @@
+[
+  {
+    "schema_version": 1,
+    "offer_id": "284e460937cc77dee7d201f7c83c1f4597d64cb53427562a556e3dcedc75190a",
+    "title": "Stage Data Analyst (H/F)",
+    "company": null,
+    "description": "Join Nova Data as a Data Analyst in Paris. You will contribute to data projects using python, sql, power bi and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Paris",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": null,
+    "start_date": null,
+    "salary_monthly_eur": null,
+    "skills": [
+      "power bi",
+      "python",
+      "sql"
+    ],
+    "published_at": "2026-12-01",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0001",
+        "url": "https://example.org/offres/MOCK-0001",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "ae180084a6006cfca6e09c3f87bae83a8ae87cd299fa11ba0a8225053ecedac2",
+    "title": "Stage Data Scientist (H/F)",
+    "company": "Nova Data",
+    "description": "Rejoignez Nova Data à Lyon pour une mission de Data Scientist. Vous participerez à des projets Data et IA en utilisant python, pandas, scikit-learn. Vous contribuerez également à la qualité des données.",
+    "city": "Lyon",
+    "remote": "partial",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 725,
+    "skills": [
+      "pandas",
+      "python",
+      "scikit-learn"
+    ],
+    "published_at": "2026-12-02",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0002",
+        "url": "https://example.org/offres/MOCK-0002",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "6b0dee224c94067d208e39598721840ba39ad5ae06b6c748ab3dc69ceb788f1d",
+    "title": "Stage Data Engineer (H/F)",
+    "company": "Nova Data",
+    "description": "Rejoignez Nova Data à Nantes pour une mission de Data Engineer. Vous participerez à des projets Data et IA en utilisant python, sql, spark. Vous contribuerez également à la qualité des données.",
+    "city": "Nantes",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 750,
+    "skills": [
+      "python",
+      "spark",
+      "sql"
+    ],
+    "published_at": "2026-12-03",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0003",
+        "url": "https://example.org/offres/MOCK-0003",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "d9bf73a7c9132894332e0200c4d77da195f1e6cff29656c7aaab4ce13d97fc42",
+    "title": "Stage Machine Learning Engineer (H/F)",
+    "company": "Nova Data",
+    "description": "Rejoignez Nova Data à Toulouse pour une mission de Machine Learning Engineer. Vous participerez à des projets Data et IA en utilisant python, pytorch, docker. Vous contribuerez également à la qualité des données.",
+    "city": "Toulouse",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 775,
+    "skills": [
+      "docker",
+      "python",
+      "pytorch"
+    ],
+    "published_at": "2026-12-04",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0004",
+        "url": "https://example.org/offres/MOCK-0004",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "fe0662cabe788fb5ce44db803127fc84f02a923bd1dca6156b454df4029a50fc",
+    "title": "Stage AI Engineer (H/F)",
+    "company": "Nova Data",
+    "description": "Join Nova Data as a AI Engineer in Bordeaux. You will contribute to data projects using python, llm, rag and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Bordeaux",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 800,
+    "skills": [
+      "llm",
+      "python",
+      "rag"
+    ],
+    "published_at": "2026-12-05",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0005",
+        "url": "https://example.org/offres/MOCK-0005",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "69b27a19519014512e0f2f80b99115b1213e8ceb5fde73c0bde38057ac94b988",
+    "title": "Stage MLOps Engineer (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Paris pour une mission de MLOps Engineer. Vous participerez à des projets Data et IA en utilisant docker, kubernetes, mlflow. Vous contribuerez également à la qualité des données.",
+    "city": "Paris",
+    "remote": "partial",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": null,
+    "skills": [
+      "docker",
+      "kubernetes",
+      "mlflow"
+    ],
+    "published_at": "2026-12-06",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0006",
+        "url": "https://example.org/offres/MOCK-0006",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "46b408f4047860870daee77405415a02aa51dee42890cc05ee65100505060fac",
+    "title": "Stage BI Analyst (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Lyon pour une mission de BI Analyst. Vous participerez à des projets Data et IA en utilisant sql, excel, power bi. Vous contribuerez également à la qualité des données.",
+    "city": "Lyon",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": null,
+    "salary_monthly_eur": 850,
+    "skills": [
+      "excel",
+      "power bi",
+      "sql"
+    ],
+    "published_at": "2026-12-07",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0007",
+        "url": "https://example.org/offres/MOCK-0007",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "963c26594b84a1eddd40e84f17d0ffb6a649806af88344fee7056b911e2a5c98",
+    "title": "Stage Statisticien (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Nantes pour une mission de Statisticien. Vous participerez à des projets Data et IA en utilisant r, python, statistics. Vous contribuerez également à la qualité des données.",
+    "city": "Nantes",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": null,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 875,
+    "skills": [
+      "python",
+      "r",
+      "statistics"
+    ],
+    "published_at": "2026-12-08",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0008",
+        "url": "https://example.org/offres/MOCK-0008",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "2c3c65c778658d44e7319dd517af94ee882b1c0dbbfc9c6536e266195ed97b16",
+    "title": "Stage Data Analyst (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Join Atlas Intelligence as a Data Analyst in Toulouse. You will contribute to data projects using python, sql, power bi and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Toulouse",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 900,
+    "skills": [
+      "power bi",
+      "python",
+      "sql"
+    ],
+    "published_at": "2026-12-09",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0009",
+        "url": "https://example.org/offres/MOCK-0009",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "a80c94d8ea2eccf79e026e5c0dc548c651c2bee06435b58ac3e899e429f0cd16",
+    "title": "Stage Data Scientist (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Bordeaux pour une mission de Data Scientist. Vous participerez à des projets Data et IA en utilisant python, pandas, scikit-learn. Vous contribuerez également à la qualité des données.",
+    "city": "Bordeaux",
+    "remote": "partial",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 925,
+    "skills": [
+      "pandas",
+      "python",
+      "scikit-learn"
+    ],
+    "published_at": "2026-12-10",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0010",
+        "url": "https://example.org/offres/MOCK-0010",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "88d4f322d1f6a88eb0a248a32758f2c5cb03ff91edb123f54f0350eb9bc4c777",
+    "title": "Stage Data Engineer (H/F)",
+    "company": "Horizon Analytics",
+    "description": "Rejoignez Horizon Analytics à Paris pour une mission de Data Engineer. Vous participerez à des projets Data et IA en utilisant python, sql, spark. Vous contribuerez également à la qualité des données.",
+    "city": "Paris",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": null,
+    "skills": [
+      "python",
+      "spark",
+      "sql"
+    ],
+    "published_at": "2026-12-11",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0011",
+        "url": "https://example.org/offres/MOCK-0011",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "2e202832cc2473a28ad1d655f86e70678afc09cd7f410e5aa3e8f36f7056a4b0",
+    "title": "Stage Machine Learning Engineer (H/F)",
+    "company": "Horizon Analytics",
+    "description": "Rejoignez Horizon Analytics à Lyon pour une mission de Machine Learning Engineer. Vous participerez à des projets Data et IA en utilisant python, pytorch, docker. Vous contribuerez également à la qualité des données.",
+    "city": "Lyon",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 975,
+    "skills": [
+      "docker",
+      "python",
+      "pytorch"
+    ],
+    "published_at": "2026-12-12",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0012",
+        "url": "https://example.org/offres/MOCK-0012",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "490e7f536d751e43cfeeace8049b2732e9d3e4bc0bc79615677135c2e14d7de8",
+    "title": "Stage AI Engineer (H/F)",
+    "company": "Horizon Analytics",
+    "description": "Join Horizon Analytics as a AI Engineer in Nantes. You will contribute to data projects using python, llm, rag and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Nantes",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": null,
+    "salary_monthly_eur": 1000,
+    "skills": [
+      "llm",
+      "python",
+      "rag"
+    ],
+    "published_at": "2026-12-13",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0013",
+        "url": "https://example.org/offres/MOCK-0013",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "d5037b869e18338265d55e9c20b2e4b7387f33a7c93821ce60e17273ecf077a5",
+    "title": "Stage MLOps Engineer (H/F)",
+    "company": null,
+    "description": "Rejoignez Horizon Analytics à Toulouse pour une mission de MLOps Engineer. Vous participerez à des projets Data et IA en utilisant docker, kubernetes, mlflow. Vous contribuerez également à la qualité des données.",
+    "city": "Toulouse",
+    "remote": "partial",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1025,
+    "skills": [
+      "docker",
+      "kubernetes",
+      "mlflow"
+    ],
+    "published_at": "2026-12-14",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0014",
+        "url": "https://example.org/offres/MOCK-0014",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "b9276484c8f467da51c909e237cf45011fec4a3edd8c43542df7d6aa166f2199",
+    "title": "Stage BI Analyst (H/F)",
+    "company": "Horizon Analytics",
+    "description": "Rejoignez Horizon Analytics à Bordeaux pour une mission de BI Analyst. Vous participerez à des projets Data et IA en utilisant sql, excel, power bi. Vous contribuerez également à la qualité des données.",
+    "city": "Bordeaux",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": null,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1050,
+    "skills": [
+      "excel",
+      "power bi",
+      "sql"
+    ],
+    "published_at": "2026-12-15",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0015",
+        "url": "https://example.org/offres/MOCK-0015",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "ecb489def120d934bde28339b079964f6d36b9e2d942bb40f658fb433bd2806a",
+    "title": "Stage Statisticien (H/F)",
+    "company": "Synapse Technologies",
+    "description": "Rejoignez Synapse Technologies à Paris pour une mission de Statisticien. Vous participerez à des projets Data et IA en utilisant r, python, statistics. Vous contribuerez également à la qualité des données.",
+    "city": "Paris",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": null,
+    "skills": [
+      "python",
+      "r",
+      "statistics"
+    ],
+    "published_at": "2026-12-16",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0016",
+        "url": "https://example.org/offres/MOCK-0016",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "96ade7d8396c90a3b76960a3faaaedd16cd1aab27ea8218fc59527eed1c48322",
+    "title": "Stage Data Analyst (H/F)",
+    "company": "Synapse Technologies",
+    "description": "Join Synapse Technologies as a Data Analyst in Lyon. You will contribute to data projects using python, sql, power bi and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Lyon",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1100,
+    "skills": [
+      "power bi",
+      "python",
+      "sql"
+    ],
+    "published_at": "2026-12-17",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0017",
+        "url": "https://example.org/offres/MOCK-0017",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "48ad5535d6962dcba07a0d23138a5783fc685458ffe7771e31a5bc2aec1fd200",
+    "title": "Stage Data Scientist (H/F)",
+    "company": "Synapse Technologies",
+    "description": "Rejoignez Synapse Technologies à Nantes pour une mission de Data Scientist. Vous participerez à des projets Data et IA en utilisant python, pandas, scikit-learn. Vous contribuerez également à la qualité des données.",
+    "city": "Nantes",
+    "remote": "partial",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1125,
+    "skills": [
+      "pandas",
+      "python",
+      "scikit-learn"
+    ],
+    "published_at": "2026-12-18",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0018",
+        "url": "https://example.org/offres/MOCK-0018",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "8586180317cc160216f26120a1b4962e17ee6f858b722decd4ab326b7549e783",
+    "title": "Stage Data Engineer (H/F)",
+    "company": "Synapse Technologies",
+    "description": "Rejoignez Synapse Technologies à Toulouse pour une mission de Data Engineer. Vous participerez à des projets Data et IA en utilisant python, sql, spark. Vous contribuerez également à la qualité des données.",
+    "city": "Toulouse",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": null,
+    "salary_monthly_eur": 1150,
+    "skills": [
+      "python",
+      "spark",
+      "sql"
+    ],
+    "published_at": "2026-12-19",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0019",
+        "url": "https://example.org/offres/MOCK-0019",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "75de658e1734c2d2dad95a4a35241641d74d0c2bab1e7eeeca5ff3d3432af003",
+    "title": "Stage Machine Learning Engineer (H/F)",
+    "company": "Synapse Technologies",
+    "description": "Rejoignez Synapse Technologies à Bordeaux pour une mission de Machine Learning Engineer. Vous participerez à des projets Data et IA en utilisant python, pytorch, docker. Vous contribuerez également à la qualité des données.",
+    "city": "Bordeaux",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1175,
+    "skills": [
+      "docker",
+      "python",
+      "pytorch"
+    ],
+    "published_at": "2026-12-01",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0020",
+        "url": "https://example.org/offres/MOCK-0020",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "4f15bc1bb47018556f1aa05d0e49dfd652d95e9e6318e7d65d893b1cc1370d19",
+    "title": "Stage AI Engineer (H/F)",
+    "company": "Quantum Insights",
+    "description": "Join Quantum Insights as a AI Engineer in Paris. You will contribute to data projects using python, llm, rag and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Paris",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": null,
+    "skills": [
+      "llm",
+      "python",
+      "rag"
+    ],
+    "published_at": "2026-12-02",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0021",
+        "url": "https://example.org/offres/MOCK-0021",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "eb3b498ff24b1f98eeb44c96f4a6359d00b7cb60c7bb938d51963a35297013e8",
+    "title": "Stage MLOps Engineer (H/F)",
+    "company": "Quantum Insights",
+    "description": "Rejoignez Quantum Insights à Lyon pour une mission de MLOps Engineer. Vous participerez à des projets Data et IA en utilisant docker, kubernetes, mlflow. Vous contribuerez également à la qualité des données.",
+    "city": "Lyon",
+    "remote": "partial",
+    "contract_type": "stage",
+    "duration_months": null,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1225,
+    "skills": [
+      "docker",
+      "kubernetes",
+      "mlflow"
+    ],
+    "published_at": "2026-12-03",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0022",
+        "url": "https://example.org/offres/MOCK-0022",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "8f36623b2419671990489990bba0daa06b9135c524589b74db457c0687ada80c",
+    "title": "Stage BI Analyst (H/F)",
+    "company": "Quantum Insights",
+    "description": "Rejoignez Quantum Insights à Nantes pour une mission de BI Analyst. Vous participerez à des projets Data et IA en utilisant sql, excel, power bi. Vous contribuerez également à la qualité des données.",
+    "city": "Nantes",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1250,
+    "skills": [
+      "excel",
+      "power bi",
+      "sql"
+    ],
+    "published_at": "2026-12-04",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0023",
+        "url": "https://example.org/offres/MOCK-0023",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "83b62e3a15f219c8dfb59e5601bb4aa1b135992a001470164bdd34eb68df4af7",
+    "title": "Stage Statisticien (H/F)",
+    "company": "Quantum Insights",
+    "description": "Rejoignez Quantum Insights à Toulouse pour une mission de Statisticien. Vous participerez à des projets Data et IA en utilisant r, python, statistics. Vous contribuerez également à la qualité des données.",
+    "city": "Toulouse",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1275,
+    "skills": [
+      "python",
+      "r",
+      "statistics"
+    ],
+    "published_at": "2026-12-05",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0024",
+        "url": "https://example.org/offres/MOCK-0024",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "8310029b088b9827904a86ad45662b90516bf739aec8cb16cd28d05d5ab3667f",
+    "title": "Stage Data Analyst (H/F)",
+    "company": "Quantum Insights",
+    "description": "Join Quantum Insights as a Data Analyst in Bordeaux. You will contribute to data projects using python, sql, power bi and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Bordeaux",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": null,
+    "salary_monthly_eur": 1300,
+    "skills": [
+      "power bi",
+      "python",
+      "sql"
+    ],
+    "published_at": "2026-12-06",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0025",
+        "url": "https://example.org/offres/MOCK-0025",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "0969ac7705e2716df93a6cc8fafac8d29f00c55e071fc76f5df8abf7f1cd0307",
+    "title": "Stage Data Scientist (H/F)",
+    "company": "Nova Data",
+    "description": "Rejoignez Nova Data à Paris pour une mission de Data Scientist. Vous participerez à des projets Data et IA en utilisant python, pandas, scikit-learn. Vous contribuerez également à la qualité des données.",
+    "city": "Paris",
+    "remote": "partial",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": null,
+    "skills": [
+      "pandas",
+      "python",
+      "scikit-learn"
+    ],
+    "published_at": "2026-12-07",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0026",
+        "url": "https://example.org/offres/MOCK-0026",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "89c0d44bd133d2235a20fc7ffe7378e94023ff53c8dddc5c6d9638071453637a",
+    "title": "Stage Data Engineer (H/F)",
+    "company": null,
+    "description": "Rejoignez Nova Data à Lyon pour une mission de Data Engineer. Vous participerez à des projets Data et IA en utilisant python, sql, spark. Vous contribuerez également à la qualité des données.",
+    "city": "Lyon",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1350,
+    "skills": [
+      "python",
+      "spark",
+      "sql"
+    ],
+    "published_at": "2026-12-08",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0027",
+        "url": "https://example.org/offres/MOCK-0027",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "0d8a0163c0464dfc84e4bf73b2064e0435eac5e922d6be3c49b859de01ae1d0b",
+    "title": "Stage Machine Learning Engineer (H/F)",
+    "company": "Nova Data",
+    "description": "Rejoignez Nova Data à Nantes pour une mission de Machine Learning Engineer. Vous participerez à des projets Data et IA en utilisant python, pytorch, docker. Vous contribuerez également à la qualité des données.",
+    "city": "Nantes",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1375,
+    "skills": [
+      "docker",
+      "python",
+      "pytorch"
+    ],
+    "published_at": "2026-12-09",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0028",
+        "url": "https://example.org/offres/MOCK-0028",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "4d172741eac32639fab401f8f8a082255195ab36959e2e7c098388a6882a5ecf",
+    "title": "Stage AI Engineer (H/F)",
+    "company": "Nova Data",
+    "description": "Join Nova Data as a AI Engineer in Toulouse. You will contribute to data projects using python, llm, rag and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Toulouse",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": null,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1400,
+    "skills": [
+      "llm",
+      "python",
+      "rag"
+    ],
+    "published_at": "2026-12-10",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0029",
+        "url": "https://example.org/offres/MOCK-0029",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "d76ea4c33d47d104cddb486c9039ed72b915d0fd8860c6acc95fca936ad0cd09",
+    "title": "Stage MLOps Engineer (H/F)",
+    "company": "Nova Data",
+    "description": "Rejoignez Nova Data à Bordeaux pour une mission de MLOps Engineer. Vous participerez à des projets Data et IA en utilisant docker, kubernetes, mlflow. Vous contribuerez également à la qualité des données.",
+    "city": "Bordeaux",
+    "remote": "partial",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1425,
+    "skills": [
+      "docker",
+      "kubernetes",
+      "mlflow"
+    ],
+    "published_at": "2026-12-11",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0030",
+        "url": "https://example.org/offres/MOCK-0030",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "0e3f1bb10161d6d85c6608e71f47fac3a2afcc078d4e20862db2d86172cd7aff",
+    "title": "Stage BI Analyst (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Paris pour une mission de BI Analyst. Vous participerez à des projets Data et IA en utilisant sql, excel, power bi. Vous contribuerez également à la qualité des données.",
+    "city": "Paris",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": null,
+    "salary_monthly_eur": null,
+    "skills": [
+      "excel",
+      "power bi",
+      "sql"
+    ],
+    "published_at": "2026-12-12",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0031",
+        "url": "https://example.org/offres/MOCK-0031",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "f04e70a8d9875df928c72d39ac024c864efac85579dd24a6376ca397e4731411",
+    "title": "Stage Statisticien (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Lyon pour une mission de Statisticien. Vous participerez à des projets Data et IA en utilisant r, python, statistics. Vous contribuerez également à la qualité des données.",
+    "city": "Lyon",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1475,
+    "skills": [
+      "python",
+      "r",
+      "statistics"
+    ],
+    "published_at": "2026-12-13",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0032",
+        "url": "https://example.org/offres/MOCK-0032",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "02d28eda4780fb5d3d6aaad605cba083516472a6043b2d4f44aa3869f5fdf07e",
+    "title": "Stage Data Analyst (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Join Atlas Intelligence as a Data Analyst in Nantes. You will contribute to data projects using python, sql, power bi and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Nantes",
+    "remote": "none",
+    "contract_type": "stage",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1500,
+    "skills": [
+      "power bi",
+      "python",
+      "sql"
+    ],
+    "published_at": "2026-12-14",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0033",
+        "url": "https://example.org/offres/MOCK-0033",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "0a43928549f21015db5067238851199c7e6f9ea00a31293cdcbef48ced47b47a",
+    "title": "Stage Data Scientist (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Toulouse pour une mission de Data Scientist. Vous participerez à des projets Data et IA en utilisant python, pandas, scikit-learn. Vous contribuerez également à la qualité des données.",
+    "city": "Toulouse",
+    "remote": "partial",
+    "contract_type": "stage",
+    "duration_months": 4,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1525,
+    "skills": [
+      "pandas",
+      "python",
+      "scikit-learn"
+    ],
+    "published_at": "2026-12-15",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0034",
+        "url": "https://example.org/offres/MOCK-0034",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "c0957241a440f1fb90d677bc78167bd65b3fc729bd4c635d9b1615c6e2be3bcb",
+    "title": "Stage Data Engineer (H/F)",
+    "company": "Atlas Intelligence",
+    "description": "Rejoignez Atlas Intelligence à Bordeaux pour une mission de Data Engineer. Vous participerez à des projets Data et IA en utilisant python, sql, spark. Vous contribuerez également à la qualité des données.",
+    "city": "Bordeaux",
+    "remote": "full",
+    "contract_type": "stage",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1550,
+    "skills": [
+      "python",
+      "spark",
+      "sql"
+    ],
+    "published_at": "2026-12-16",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0035",
+        "url": "https://example.org/offres/MOCK-0035",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "903d2cbc8d28ae20ffda4ae1676eb100fb8ec436dd39bd8fc68c30b9bba2b910",
+    "title": "Stage Machine Learning Engineer (H/F)",
+    "company": "Horizon Analytics",
+    "description": "Rejoignez Horizon Analytics à Paris pour une mission de Machine Learning Engineer. Vous participerez à des projets Data et IA en utilisant python, pytorch, docker. Vous contribuerez également à la qualité des données.",
+    "city": "Paris",
+    "remote": "unknown",
+    "contract_type": "stage",
+    "duration_months": null,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": null,
+    "skills": [
+      "docker",
+      "python",
+      "pytorch"
+    ],
+    "published_at": "2026-12-17",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0036",
+        "url": "https://example.org/offres/MOCK-0036",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "d7199974b52a496b5823d8105b7f70c6592cd33f5a0007593ae893622ffd76ee",
+    "title": "Alternance AI Engineer (H/F)",
+    "company": "Horizon Analytics",
+    "description": "Join Horizon Analytics as a AI Engineer in Lyon. You will contribute to data projects using python, llm, rag and collaborate with engineering teams to deliver reliable solutions.",
+    "city": "Lyon",
+    "remote": "none",
+    "contract_type": "alternance",
+    "duration_months": 4,
+    "start_date": null,
+    "salary_monthly_eur": 1600,
+    "skills": [
+      "llm",
+      "python",
+      "rag"
+    ],
+    "published_at": "2026-12-18",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0037",
+        "url": "https://example.org/offres/MOCK-0037",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "59d1f2fc1c4d7a3f0a49256090192f532234a6f73eb999c17d0c61fddaa94434",
+    "title": "Alternance MLOps Engineer (H/F)",
+    "company": "Horizon Analytics",
+    "description": "Rejoignez Horizon Analytics à Nantes pour une mission de MLOps Engineer. Vous participerez à des projets Data et IA en utilisant docker, kubernetes, mlflow. Vous contribuerez également à la qualité des données.",
+    "city": "Nantes",
+    "remote": "partial",
+    "contract_type": "alternance",
+    "duration_months": 5,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1625,
+    "skills": [
+      "docker",
+      "kubernetes",
+      "mlflow"
+    ],
+    "published_at": "2026-12-19",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0038",
+        "url": "https://example.org/offres/MOCK-0038",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "1c6d69ddad8cbf5cce8417fe6efe843b1cea7e79614d592ac3cc6fb5d45c19d7",
+    "title": "Emploi BI Analyst (H/F)",
+    "company": "Horizon Analytics",
+    "description": "Rejoignez Horizon Analytics à Toulouse pour une mission de BI Analyst. Vous participerez à des projets Data et IA en utilisant sql, excel, power bi. Vous contribuerez également à la qualité des données.",
+    "city": "Toulouse",
+    "remote": "full",
+    "contract_type": "other",
+    "duration_months": 6,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1650,
+    "skills": [
+      "excel",
+      "power bi",
+      "sql"
+    ],
+    "published_at": "2026-12-01",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0039",
+        "url": "https://example.org/offres/MOCK-0039",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  },
+  {
+    "schema_version": 1,
+    "offer_id": "68136dd29dcb3e2cd7eee293199a459d921fa1d59d579ac120c83083aee9c072",
+    "title": "Emploi Statisticien (H/F)",
+    "company": null,
+    "description": "Rejoignez Horizon Analytics à Bordeaux pour une mission de Statisticien. Vous participerez à des projets Data et IA en utilisant r, python, statistics. Vous contribuerez également à la qualité des données.",
+    "city": "Bordeaux",
+    "remote": "unknown",
+    "contract_type": "other",
+    "duration_months": 4,
+    "start_date": "2027-03-01",
+    "salary_monthly_eur": 1675,
+    "skills": [
+      "python",
+      "r",
+      "statistics"
+    ],
+    "published_at": "2026-12-02",
+    "sources": [
+      {
+        "source": "mock",
+        "source_id": "MOCK-0040",
+        "url": "https://example.org/offres/MOCK-0040",
+        "first_seen_at": "2026-12-19T10:00:00Z"
+      }
+    ],
+    "first_seen_at": "2026-12-19T10:00:00Z",
+    "last_seen_at": "2026-12-19T10:00:00Z",
+    "updated_at": "2026-12-19T10:00:00Z"
+  }
+]

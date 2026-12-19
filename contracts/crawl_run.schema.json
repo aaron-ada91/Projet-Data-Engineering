@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Crawl Run",
+  "description": "Monitoring report generated after a scraping run.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "source",
+    "started_at",
+    "finished_at",
+    "status",
+    "pages_listed",
+    "details_fetched",
+    "inserted",
+    "merged",
+    "rejected",
+    "http_errors",
+    "fill_rates"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "degraded", "failed"]
+    },
+    "pages_listed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "details_fetched": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "inserted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "merged": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rejected": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "http_errors": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "fill_rates": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  }
+}

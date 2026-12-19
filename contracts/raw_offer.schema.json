@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Raw Internship Offer",
+  "description": "Raw internship offer collected before normalization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "source_id",
+    "url",
+    "html",
+    "extracted",
+    "fetched_at",
+    "http_status",
+    "parse_status",
+    "errors"
+  ],
+  "properties": {
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": ["string", "null"]
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "html": {
+      "type": ["string", "null"]
+    },
+    "extracted": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "fetched_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "http_status": {
+      "type": ["integer", "null"],
+      "minimum": 100,
+      "maximum": 599
+    },
+    "parse_status": {
+      "type": "string",
+      "enum": ["ok", "rejected"]
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

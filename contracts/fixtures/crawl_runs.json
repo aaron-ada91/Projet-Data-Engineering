@@ -1,0 +1,59 @@
+[
+  {
+    "run_id": "MOCK-RUN-001",
+    "source": "mock",
+    "started_at": "2026-12-19T10:00:00Z",
+    "finished_at": "2026-12-19T10:10:00Z",
+    "status": "ok",
+    "pages_listed": 4,
+    "details_fetched": 40,
+    "inserted": 40,
+    "merged": 0,
+    "rejected": 0,
+    "http_errors": {},
+    "fill_rates": {
+      "title": 1.0,
+      "description": 1.0,
+      "company": 0.9,
+      "city": 1.0
+    }
+  },
+  {
+    "run_id": "MOCK-RUN-002",
+    "source": "mock",
+    "started_at": "2026-12-20T10:00:00Z",
+    "finished_at": "2026-12-20T10:05:00Z",
+    "status": "degraded",
+    "pages_listed": 2,
+    "details_fetched": 10,
+    "inserted": 4,
+    "merged": 1,
+    "rejected": 5,
+    "http_errors": {
+      "404": 2,
+      "429": 1
+    },
+    "fill_rates": {
+      "title": 0.8,
+      "description": 0.5,
+      "company": 0.7,
+      "city": 0.8
+    }
+  },
+  {
+    "run_id": "MOCK-RUN-003",
+    "source": "mock",
+    "started_at": "2026-12-21T10:00:00Z",
+    "finished_at": "2026-12-21T10:01:00Z",
+    "status": "failed",
+    "pages_listed": 0,
+    "details_fetched": 0,
+    "inserted": 0,
+    "merged": 0,
+    "rejected": 0,
+    "http_errors": {
+      "503": 1
+    },
+    "fill_rates": {}
+  }
+]
