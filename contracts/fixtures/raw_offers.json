@@ -1,0 +1,205 @@
+[
+  {
+    "source": "mock",
+    "source_id": "MOCK-0001",
+    "url": "https://example.org/offres/MOCK-0001",
+    "html": "<h1>Stage Data Analyst (H/F)</h1><div class=\"description\">Join Nova Data as a Data Analyst in Paris. You will contribute to data projects using python, sql, power bi and collaborate with engineering teams to deliver reliable solutions.</div>",
+    "extracted": {
+      "title": "  Stage Data Analyst (H/F)  ",
+      "company": null,
+      "description": "Join Nova Data as a Data Analyst in Paris. You will contribute to data projects using python, sql, power bi and collaborate with engineering teams to deliver reliable solutions.",
+      "location": "  Paris  ",
+      "published_at": "15/12/2026",
+      "skills": [
+        "power bi",
+        "python",
+        "sql"
+      ]
+    },
+    "fetched_at": "2026-12-19T10:00:00Z",
+    "http_status": 200,
+    "parse_status": "ok",
+    "errors": []
+  },
+  {
+    "source": "mock",
+    "source_id": "MOCK-0002",
+    "url": "https://example.org/offres/MOCK-0002",
+    "html": "<h1>Stage Data Scientist (H/F)</h1><div class=\"description\">Rejoignez Nova Data à Lyon pour une mission de Data Scientist. Vous participerez à des projets Data et IA en utilisant python, pandas, scikit-learn. Vous contribuerez également à la qualité des données.</div>",
+    "extracted": {
+      "title": "  Stage Data Scientist (H/F)  ",
+      "company": "Nova Data",
+      "description": "Rejoignez Nova Data à Lyon pour une mission de Data Scientist. Vous participerez à des projets Data et IA en utilisant python, pandas, scikit-learn. Vous contribuerez également à la qualité des données.",
+      "location": "  Lyon  ",
+      "published_at": "15 décembre 2026",
+      "skills": [
+        "pandas",
+        "python",
+        "scikit-learn"
+      ]
+    },
+    "fetched_at": "2026-12-19T10:00:00Z",
+    "http_status": 200,
+    "parse_status": "ok",
+    "errors": []
+  },
+  {
+    "source": "mock",
+    "source_id": "MOCK-0003",
+    "url": "https://example.org/offres/MOCK-0003",
+    "html": "<h1>Stage Data Engineer (H/F)</h1><div class=\"description\">Rejoignez Nova Data à Nantes pour une mission de Data Engineer. Vous participerez à des projets Data et IA en utilisant python, sql, spark. Vous contribuerez également à la qualité des données.</div>",
+    "extracted": {
+      "title": "  Stage Data Engineer (H/F)  ",
+      "company": "Nova Data",
+      "description": "Rejoignez Nova Data à Nantes pour une mission de Data Engineer. Vous participerez à des projets Data et IA en utilisant python, sql, spark. Vous contribuerez également à la qualité des données.",
+      "location": "  Nantes  ",
+      "published_at": "2026-12-15",
+      "skills": [
+        "python",
+        "spark",
+        "sql"
+      ]
+    },
+    "fetched_at": "2026-12-19T10:00:00Z",
+    "http_status": 200,
+    "parse_status": "ok",
+    "errors": []
+  },
+  {
+    "source": "mock",
+    "source_id": "MOCK-0004",
+    "url": "https://example.org/offres/MOCK-0004",
+    "html": "<h1>Stage Machine Learning Engineer (H/F)</h1><div class=\"description\">Rejoignez Nova Data à Toulouse pour une mission de Machine Learning Engineer. Vous participerez à des projets Data et IA en utilisant python, pytorch, docker. Vous contribuerez également à la qualité des données.</div>",
+    "extracted": {
+      "title": "  Stage Machine Learning Engineer (H/F)  ",
+      "company": "Nova Data",
+      "description": "Rejoignez Nova Data à Toulouse pour une mission de Machine Learning Engineer. Vous participerez à des projets Data et IA en utilisant python, pytorch, docker. Vous contribuerez également à la qualité des données.",
+      "location": "  Toulouse  ",
+      "published_at": "15/12/2026",
+      "skills": [
+        "docker",
+        "python",
+        "pytorch"
+      ]
+    },
+    "fetched_at": "2026-12-19T10:00:00Z",
+    "http_status": 200,
+    "parse_status": "ok",
+    "errors": []
+  },
+  {
+    "source": "mock",
+    "source_id": "MOCK-0005",
+    "url": "https://example.org/offres/MOCK-0005",
+    "html": "<h1>Stage AI Engineer (H/F)</h1><div class=\"description\">Join Nova Data as a AI Engineer in Bordeaux. You will contribute to data projects using python, llm, rag and collaborate with engineering teams to deliver reliable solutions.</div>",
+    "extracted": {
+      "title": "  Stage AI Engineer (H/F)  ",
+      "company": "Nova Data",
+      "description": "Join Nova Data as a AI Engineer in Bordeaux. You will contribute to data projects using python, llm, rag and collaborate with engineering teams to deliver reliable solutions.",
+      "location": "  Bordeaux  ",
+      "published_at": "15 décembre 2026",
+      "skills": [
+        "llm",
+        "python",
+        "rag"
+      ]
+    },
+    "fetched_at": "2026-12-19T10:00:00Z",
+    "http_status": 200,
+    "parse_status": "ok",
+    "errors": []
+  },
+  {
+    "source": "mock",
+    "source_id": "MOCK-0006",
+    "url": "https://example.org/offres/MOCK-0006",
+    "html": "<h1>Stage MLOps Engineer (H/F)</h1><div class=\"description\">Rejoignez Atlas Intelligence à Paris pour une mission de MLOps Engineer. Vous participerez à des projets Data et IA en utilisant docker, kubernetes, mlflow. Vous contribuerez également à la qualité des données.</div>",
+    "extracted": {
+      "title": "  Stage MLOps Engineer (H/F)  ",
+      "company": "Atlas Intelligence",
+      "description": "Rejoignez Atlas Intelligence à Paris pour une mission de MLOps Engineer. Vous participerez à des projets Data et IA en utilisant docker, kubernetes, mlflow. Vous contribuerez également à la qualité des données.",
+      "location": "  Paris  ",
+      "published_at": "2026-12-15",
+      "skills": [
+        "docker",
+        "kubernetes",
+        "mlflow"
+      ]
+    },
+    "fetched_at": "2026-12-19T10:00:00Z",
+    "http_status": 200,
+    "parse_status": "ok",
+    "errors": []
+  },
+  {
+    "source": "mock",
+    "source_id": "MOCK-0007",
+    "url": "https://example.org/offres/MOCK-0007",
+    "html": "<h1>Stage BI Analyst (H/F)</h1><div class=\"description\">Rejoignez Atlas Intelligence à Lyon pour une mission de BI Analyst. Vous participerez à des projets Data et IA en utilisant sql, excel, power bi. Vous contribuerez également à la qualité des données.</div>",
+    "extracted": {
+      "title": "  Stage BI Analyst (H/F)  ",
+      "company": "Atlas Intelligence",
+      "description": "Rejoignez Atlas Intelligence à Lyon pour une mission de BI Analyst. Vous participerez à des projets Data et IA en utilisant sql, excel, power bi. Vous contribuerez également à la qualité des données.",
+      "location": "  Lyon  ",
+      "published_at": "15/12/2026",
+      "skills": [
+        "excel",
+        "power bi",
+        "sql"
+      ]
+    },
+    "fetched_at": "2026-12-19T10:00:00Z",
+    "http_status": 200,
+    "parse_status": "ok",
+    "errors": []
+  },
+  {
+    "source": "mock",
+    "source_id": "MOCK-0008",
+    "url": "https://example.org/offres/MOCK-0008",
+    "html": "<h1>Stage Statisticien (H/F)</h1><div class=\"description\">Rejoignez Atlas Intelligence à Nantes pour une mission de Statisticien. Vous participerez à des projets Data et IA en utilisant r, python, statistics. Vous contribuerez également à la qualité des données.</div>",
+    "extracted": {
+      "title": "  Stage Statisticien (H/F)  ",
+      "company": "Atlas Intelligence",
+      "description": "Rejoignez Atlas Intelligence à Nantes pour une mission de Statisticien. Vous participerez à des projets Data et IA en utilisant r, python, statistics. Vous contribuerez également à la qualité des données.",
+      "location": "  Nantes  ",
+      "published_at": "15 décembre 2026",
+      "skills": [
+        "python",
+        "r",
+        "statistics"
+      ]
+    },
+    "fetched_at": "2026-12-19T10:00:00Z",
+    "http_status": 200,
+    "parse_status": "ok",
+    "errors": []
+  },
+  {
+    "source": "mock",
+    "source_id": null,
+    "url": "https://example.org/offres/not-found",
+    "html": null,
+    "extracted": {},
+    "fetched_at": "2026-12-19T10:00:00Z",
+    "http_status": 404,
+    "parse_status": "rejected",
+    "errors": [
+      "HTTP 404: page not found"
+    ]
+  },
+  {
+    "source": "mock",
+    "source_id": "MOCK-BROKEN",
+    "url": "https://example.org/offres/broken",
+    "html": "<html><body><div>Unknown structure</div></body></html>",
+    "extracted": {},
+    "fetched_at": "2026-12-19T10:00:00Z",
+    "http_status": 200,
+    "parse_status": "rejected",
+    "errors": [
+      "Missing title",
+      "Missing description"
+    ]
+  }
+]
