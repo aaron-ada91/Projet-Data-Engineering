@@ -1,0 +1,6 @@
+# Fins de ligne Unix dans le dépôt, quel que soit le système (Windows compris) :
+# un script en CRLF casse à l'intérieur d'un conteneur Linux.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary

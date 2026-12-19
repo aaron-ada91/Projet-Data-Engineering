@@ -1,0 +1,16 @@
+# Propriété des dossiers : chacun modifie seulement les siens.
+
+# Commun
+*                    @aaron-ada91 @celya-bakala-yame
+/contracts/          @aaron-ada91 @celya-bakala-yame
+
+# Célya : collecte et stockage
+/ingestion/          @celya-bakala-yame
+/docs/sources.md     @celya-bakala-yame
+/docs/ingestion.md   @celya-bakala-yame
+
+# Aaron : recherche et application
+/search/             @aaron-ada91
+/front/              @aaron-ada91
+/tools/              @aaron-ada91
+/docs/search.md      @aaron-ada91

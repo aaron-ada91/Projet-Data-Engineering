@@ -8,8 +8,9 @@ venv/
 # Secrets / config locale
 .env
 
-# Données locales et logs
-data/
+# Données locales et logs (seulement le dossier data/ à la racine :
+# les jeux fictifs versionnés vivent dans contracts/fixtures/)
+/data/
 *.log
 
 # macOS / éditeurs
