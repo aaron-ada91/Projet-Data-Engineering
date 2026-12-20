@@ -37,3 +37,8 @@ COOKIES_ENABLED = False
 # Encodage et journalisation
 FEED_EXPORT_ENCODING = "utf-8"
 LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+
+# Pipeline de normalisation et de stockage MongoDB
+ITEM_PIPELINES = {
+    "internships.pipelines.InternshipsPipeline": 300,
+}
