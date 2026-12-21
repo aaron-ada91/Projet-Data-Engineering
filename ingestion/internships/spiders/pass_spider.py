@@ -2,6 +2,8 @@ import os
 
 from urllib.parse import urlencode, urlparse, parse_qs
 from datetime import datetime, timezone
+from redis.exceptions import RedisError
+from ..redis_store import RedisSeenStore
 
 import scrapy
 
@@ -28,7 +30,7 @@ class PassSpider(scrapy.Spider):
     start_urls = [
         f"{base_url}/recherche-offre?{urlencode(search_params)}"
     ]
-    
+
     def extract_offer_links(self, response):
 
         links = response.css(
@@ -41,7 +43,7 @@ class PassSpider(scrapy.Spider):
         ))
 
         return urls
-    
+
     def get_next_page(self, response):
 
         max_pages = int(os.getenv("CRAWL_MAX_PAGES", "20"))
@@ -77,7 +79,7 @@ class PassSpider(scrapy.Spider):
                 )
 
         return None
-    
+
     def extract_field(self, response, label):
 
         def normalize_label(value):
@@ -128,10 +130,17 @@ class PassSpider(scrapy.Spider):
             "duration": self.extract_field(response, "Durée du stage"),
             "start_date": self.extract_field(response, "Date de début du stage"),
         }
-        
+
     def parse_offer(self, response):
 
         extracted = self.extract_offer_data(response)
+
+        if response.request is not None:
+
+            original_url = response.request.meta.get("crawl_url")
+
+            if original_url:
+                extracted["crawl_url"] = original_url
 
         errors = []
 
@@ -154,7 +163,7 @@ class PassSpider(scrapy.Spider):
             "parse_status": "rejected" if errors else "ok",
             "errors": errors,
         }
-        
+
     def parse(self, response):
 
         offer_urls = self.extract_offer_links(response)
@@ -173,6 +182,10 @@ class PassSpider(scrapy.Spider):
 
         # Navigation vers chaque offre
         for url in offer_urls:
+
+            if self.should_skip_offer(url):
+                continue
+
             yield scrapy.Request(
                 url=url,
                 callback=self.parse_offer,
@@ -189,15 +202,32 @@ class PassSpider(scrapy.Spider):
                 errback=self.handle_error,
             )
 
-        async def start(self):
+    async def start(self):
 
-            for url in self.start_urls:
-                yield scrapy.Request(
-                    url=url,
-                    callback=self.parse,
-                    errback=self.handle_error,
-                )
-            
+        try:
+            self.seen_store = RedisSeenStore()
+            self.seen_store.ping()
+
+        except RedisError:
+
+            self.logger.warning(
+                "Redis unavailable at startup. Full crawl mode enabled."
+            )
+
+            if self.seen_store is not None:
+                self.seen_store.close()
+
+            self.seen_store = None
+
+        for url in self.start_urls:
+
+            yield scrapy.Request(
+                url=url,
+                callback=self.parse,
+                errback=self.handle_error,
+                meta={"crawl_url": url},
+            )
+
     def handle_error(self, failure):
 
         request = failure.request
@@ -232,4 +262,42 @@ class PassSpider(scrapy.Spider):
             "parse_status": "rejected",
             "errors": [error],
         }
-    
+
+    seen_store = None
+
+    def should_skip_offer(self, url):
+
+        force_refresh = os.getenv(
+            "CRAWL_FORCE_REFRESH", "false"
+        ).casefold() in {"true", "1", "yes"}
+
+        if force_refresh or self.seen_store is None:
+            return False
+
+        try:
+
+            if self.seen_store.is_seen("pass", url):
+
+                crawler = getattr(self, "crawler", None)
+
+                if crawler is not None and crawler.stats is not None:
+                    crawler.stats.inc_value("ingestion/skipped_seen")
+
+                return True
+
+        except RedisError:
+
+            self.logger.warning(
+                "Redis unavailable. Continuing without incremental filtering."
+            )
+
+            self.seen_store.close()
+            self.seen_store = None
+
+        return False
+
+    def closed(self, reason):
+
+        if self.seen_store is not None:
+            self.seen_store.close()
+
