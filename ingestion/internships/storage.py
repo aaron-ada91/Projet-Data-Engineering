@@ -6,6 +6,8 @@ from pymongo import MongoClient, ASCENDING, DESCENDING
 from datetime import datetime, timezone
 from copy import deepcopy
 
+from .deduplication import find_duplicate
+
 from jsonschema import Draft202012Validator
 
 class MongoRepository:
@@ -94,60 +96,131 @@ class MongoRepository:
 
         return result.upserted_id is not None
 
+    def find_existing_offer(self, offer):
+        """Find an existing offer by ID or source identity."""
+
+        matches = {}
+
+        existing = self.offers.find_one(
+            {"offer_id": offer["offer_id"]},
+            {"_id": 0},
+        )
+
+        if existing is not None:
+            matches[existing["offer_id"]] = existing
+
+        for source in offer["sources"]:
+
+            existing = self.offers.find_one(
+                {
+                    "sources": {
+                        "$elemMatch": {
+                            "source": source["source"],
+                            "source_id": source["source_id"],
+                        }
+                    }
+                },
+                {"_id": 0},
+            )
+
+            if existing is not None:
+                matches[existing["offer_id"]] = existing
+
+        if len(matches) > 1:
+            raise ValueError("Conflicting offer identities")
+
+        return next(iter(matches.values()), None)
+
+    def find_cross_source_duplicate(self, offer):
+        """Find an unambiguous duplicate from another platform."""
+
+        if not offer["company"] or not offer["city"]:
+            return None
+
+        candidates = self.offers.find(
+            {
+                "company": {"$ne": None},
+                "city": {"$ne": None},
+                "contract_type": offer["contract_type"],
+            },
+            {"_id": 0},
+        )
+
+        return find_duplicate(offer, candidates)
+
     def store_offer(self, offer):
 
         validator = load_contract_validator("offer.schema.json")
         validator.validate(offer)
 
-        identity = {"offer_id": offer["offer_id"]}
+        existing = self.find_existing_offer(offer)
 
-        document = deepcopy(offer)
+        if existing is None:
+            existing = self.find_cross_source_duplicate(offer)
 
-        document["updated_at"] = datetime.now(
-            timezone.utc
-        ).isoformat()
+        if existing is None:
 
-        # Insertion uniquement si l'offre est nouvelle
-        result = self.offers.update_one(
-            identity,
-            {"$setOnInsert": document},
-            upsert=True,
-        )
+            document = deepcopy(offer)
+            document["updated_at"] = datetime.now(
+                timezone.utc
+            ).isoformat()
 
-        if result.upserted_id is not None:
+            self.offers.insert_one(document)
+
             return "inserted"
 
-        existing = self.offers.find_one(
-            identity,
-            {"_id": 0},
-        )
+        identity = {"offer_id": existing["offer_id"]}
 
-        # Ne pas écraser une offre récente avec une ancienne collecte
-        if datetime.fromisoformat(offer["last_seen_at"]) < \
-           datetime.fromisoformat(existing["last_seen_at"]):
-            return "unchanged"
+        incoming = deepcopy(offer)
 
-        # Préserver la date de première collecte
-        document["first_seen_at"] = existing["first_seen_at"]
-
-        # Préserver les métadonnées des sources déjà connues
-        sources = {
+        existing_sources = {
             (source["source"], source["source_id"]): source
             for source in existing["sources"]
         }
 
-        for source in document["sources"]:
+        incoming_sources = {
+            (source["source"], source["source_id"]): source
+            for source in incoming["sources"]
+        }
 
-            key = (source["source"], source["source_id"])
+        new_sources = set(incoming_sources) - set(existing_sources)
+
+        is_recent = (
+            datetime.fromisoformat(incoming["last_seen_at"])
+            >= datetime.fromisoformat(existing["last_seen_at"])
+        )
+
+        primary = existing["sources"][0]
+        primary_key = (primary["source"], primary["source_id"])
+
+        # Update the main content only from the primary source.
+        if primary_key in incoming_sources and is_recent:
+            document = incoming
+        else:
+            document = deepcopy(existing)
+
+        # Preserve the canonical identity and first collection date.
+        document["offer_id"] = existing["offer_id"]
+        document["first_seen_at"] = existing["first_seen_at"]
+
+        # Preserve all known sources and their first collection dates.
+        sources = deepcopy(existing_sources)
+
+        for key, source in incoming_sources.items():
 
             if key in sources:
+                if not is_recent:
+                    continue
+
                 source["first_seen_at"] = sources[key]["first_seen_at"]
 
             sources[key] = source
 
         document["sources"] = list(sources.values())
 
-        # Ne modifier updated_at que si le document a changé
+        if is_recent:
+            document["last_seen_at"] = incoming["last_seen_at"]
+
         document["updated_at"] = existing["updated_at"]
 
         if document == existing:
@@ -157,12 +230,15 @@ class MongoRepository:
             timezone.utc
         ).isoformat()
 
+        validator.validate(document)
+
         self.offers.update_one(
             identity,
             {"$set": document},
         )
 
-        return "updated"
+        return "merged" if new_sources else "updated"
+
 
 @lru_cache(maxsize=None)
 def load_contract_validator(filename):
