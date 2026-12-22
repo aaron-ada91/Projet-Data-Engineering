@@ -1,0 +1,2 @@
+elasticsearch==8.19.3
+pytest==9.2.0
