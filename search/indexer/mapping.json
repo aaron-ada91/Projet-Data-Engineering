@@ -1,0 +1,92 @@
+{
+  "settings": {
+    "number_of_shards": 1,
+    "number_of_replicas": 0,
+    "analysis": {
+      "filter": {
+        "fr_elision": {
+          "type": "elision",
+          "articles_case": true,
+          "articles": ["l", "m", "t", "qu", "n", "s", "j", "d", "c", "jusqu", "quoiqu", "lorsqu", "puisqu"]
+        },
+        "fr_stop": {
+          "type": "stop",
+          "stopwords": "_french_"
+        },
+        "fr_stemmer": {
+          "type": "stemmer",
+          "language": "light_french"
+        },
+        "fr_synonyms": {
+          "type": "synonym_graph",
+          "synonyms": []
+        }
+      },
+      "analyzer": {
+        "french_text": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["fr_elision", "lowercase", "fr_stop", "fr_stemmer", "asciifolding"]
+        },
+        "french_search": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["fr_elision", "lowercase", "fr_stop", "fr_stemmer", "asciifolding", "fr_synonyms"]
+        },
+        "name_text": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "asciifolding"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "schema_version": { "type": "byte", "index": false },
+      "offer_id": { "type": "keyword" },
+      "title": {
+        "type": "text",
+        "analyzer": "french_text",
+        "search_analyzer": "french_search",
+        "fields": {
+          "suggest": { "type": "search_as_you_type", "analyzer": "name_text" }
+        }
+      },
+      "company": {
+        "type": "text",
+        "analyzer": "name_text",
+        "fields": {
+          "raw": { "type": "keyword" }
+        }
+      },
+      "description": {
+        "type": "text",
+        "analyzer": "french_text",
+        "search_analyzer": "french_search"
+      },
+      "city": { "type": "keyword" },
+      "remote": { "type": "keyword" },
+      "contract_type": { "type": "keyword" },
+      "duration_months": { "type": "byte" },
+      "start_date": { "type": "date", "format": "strict_date" },
+      "salary_monthly_eur": { "type": "float" },
+      "skills": { "type": "keyword" },
+      "published_at": { "type": "date", "format": "strict_date" },
+      "sources": {
+        "type": "object",
+        "dynamic": "strict",
+        "properties": {
+          "source": { "type": "keyword" },
+          "source_id": { "type": "keyword", "index": false },
+          "url": { "type": "keyword", "index": false },
+          "first_seen_at": { "type": "date", "index": false }
+        }
+      },
+      "first_seen_at": { "type": "date" },
+      "last_seen_at": { "type": "date" },
+      "updated_at": { "type": "date" }
+    }
+  }
+}

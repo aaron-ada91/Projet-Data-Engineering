@@ -54,6 +54,24 @@ jobs:
   recherche:
     name: recherche
     runs-on: ubuntu-latest
+    # Les tests de la recherche parlent à un vrai Elasticsearch, même version que dans Compose.
+    services:
+      elasticsearch:
+        image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
+        env:
+          discovery.type: single-node
+          xpack.security.enabled: "false"
+          ES_JAVA_OPTS: -Xms512m -Xmx512m
+        ports:
+          - 9200:9200
+        options: >-
+          --health-cmd "curl -fs http://localhost:9200/_cluster/health?wait_for_status=yellow"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      ES_URL: http://localhost:9200
+      REQUIRE_ES: "1"
     steps:
       - uses: actions/checkout@v4
 

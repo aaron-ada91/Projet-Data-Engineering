@@ -1,0 +1,17 @@
+# Synonymes appliqués à la recherche seulement, jamais à l'indexation.
+# Une ligne = des termes équivalents, séparés par des virgules. Les lignes vides et # sont ignorées.
+# Les termes passent par le même analyzer que la requête : accents, pluriels et majuscules n'ont pas d'importance.
+# Après une modification, reconstruire l'index pour la prendre en compte.
+# Attention : un mot vide dans un terme (« ai » = verbe avoir, « de », « la »...) rend la règle invalide.
+
+ia, intelligence artificielle, artificial intelligence
+ml, machine learning, apprentissage automatique
+deep learning, apprentissage profond
+nlp, natural language processing
+genai, ia générative, generative ai
+bi, business intelligence, informatique décisionnelle
+data engineer, ingénieur data, ingénieur données
+data analyst, analyste data, analyste données
+statisticien, statistician
+stage, stagiaire, internship
+alternance, alternant
