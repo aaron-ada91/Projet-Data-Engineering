@@ -54,8 +54,26 @@ jobs:
   recherche:
     name: recherche
     runs-on: ubuntu-latest
-    # Les tests de la recherche parlent à un vrai Elasticsearch, même version que dans Compose.
+    # Les tests de la recherche parlent à de vrais services, mêmes versions que dans Compose.
     services:
+      mongo:
+        image: mongo:8.0.40
+        ports:
+          - 27017:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.adminCommand(1).ok'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7.4.12
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
       elasticsearch:
         image: docker.elastic.co/elasticsearch/elasticsearch:8.19.26
         env:
@@ -71,7 +89,9 @@ jobs:
           --health-retries 20
     env:
       ES_URL: http://localhost:9200
-      REQUIRE_ES: "1"
+      MONGO_URI: mongodb://localhost:27017
+      REDIS_URL: redis://localhost:6379/0
+      REQUIRE_SERVICES: "1"
     steps:
       - uses: actions/checkout@v4
 
