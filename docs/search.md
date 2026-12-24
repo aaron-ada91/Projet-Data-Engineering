@@ -6,13 +6,18 @@ Elle est complétée au fil des tâches (A1 à A10).
 ## Lancer et tester
 
 ```bash
-docker compose up -d elasticsearch
+docker compose up -d mongo redis elasticsearch
 pip install -r search/requirements.txt
-pytest search -q
+
+python tools/seed_mongo.py                   # charge les 40 offres fictives dans MongoDB
+cd search && python -m indexer.sync --once   # les indexe dans Elasticsearch (sans --once : toutes les 60 s)
+
+pytest search -q                             # depuis la racine du dépôt
 ```
 
-Les tests utilisent un vrai Elasticsearch et créent des index jetables (`test_offers_…`), supprimés après chaque test.
-Sans Elasticsearch, ils sont ignorés en local, mais échouent en CI.
+Les tests utilisent de vrais services, mais des noms jetables (index `test_…`, base MongoDB `test_search_…`,
+base Redis n°15), supprimés après chaque test : ils ne touchent jamais aux vraies données.
+Sans ces services, ils sont ignorés en local, mais échouent en CI.
 
 ## Mapping (A1)
 
@@ -89,7 +94,7 @@ GET offers/_analyze
 - **Piège rencontré :** un mot vide dans une règle la rend invalide. « ai » (anglais) est aussi le verbe avoir
   en français, et « scientifique de données » contient « de » : ces deux termes ont été retirés.
 
-### Limites connues
+### Limites connues du mapping
 
 - **Le féminin n'est pas rapproché :** « ingénieure » donne `ingenieur` et « ingénieur » donne `ingenieu`. Une
   recherche « ingénieure » ne trouve pas les offres « ingénieur ». Correction possible : un `stemmer_override`
@@ -98,3 +103,62 @@ GET offers/_analyze
   français les racinise mal. Correction possible : détecter la langue et ajouter un champ `description_en`.
 - **« c++ » ou « c# » tapés dans la barre de recherche** ne trouvent rien dans le texte : la requête devra
   aussi chercher la valeur exacte dans `skills` (A4).
+
+## Indexation depuis MongoDB (A2)
+
+Fichiers : `tools/seed_mongo.py` (offres fictives), `search/indexer/sync.py` (indexeur),
+`search/indexer/es_index.py` (création de l'index et de l'alias).
+
+### Chargement des offres fictives
+
+`tools/seed_mongo.py` remplace le scraper pendant le développement : il valide chaque offre de
+`contracts/fixtures/offers_valid.json` contre `contracts/offer.schema.json`, puis l'écrit dans `offers`.
+
+- **Tout ou rien :** une seule offre invalide arrête le script avant toute écriture. Une base à moitié chargée
+  serait plus difficile à comprendre qu'un refus clair.
+- **Sans doublon :** écriture par `offer_id` (upsert). Relancer le script remplace les offres au lieu de les recopier.
+- **Mêmes index que la collecte**, avec les mêmes noms (`unique_offer_id`, `offer_updated_at`) : MongoDB refuserait
+  de créer deux fois le même index sous deux noms différents.
+
+### Trajet d'une offre de MongoDB à Elasticsearch
+
+À chaque passage (toutes les `SYNC_INTERVAL_SECONDS`, 60 s par défaut) :
+
+1. **L'alias `offers` existe-t-il ?** Sinon, création de l'index `offers_AAAAMMJJHHMMSS` avec le mapping, et de
+   l'alias qui le désigne. L'API cherchera toujours dans `offers`, jamais dans l'index daté : la reconstruction
+   (A3) pourra remplir un nouvel index à côté, puis basculer l'alias sans coupure.
+2. **Où en était-on ?** Lecture de `index:last_sync` dans Redis : le plus grand `updated_at` déjà indexé.
+3. **Lecture des nouveautés :** les offres dont `updated_at` est au moins égal à `index:last_sync` moins 5 s.
+   Grâce à l'index `offer_updated_at`, MongoDB ne parcourt pas toute la collection.
+4. **Écriture en bloc** (`bulk`) avec `_id = offer_id`.
+5. **Progression :** `index:last_sync` reçoit le plus grand `updated_at` lu, et `cache:version` augmente si au moins
+   une offre est vraiment nouvelle ou modifiée.
+
+### Choix à justifier
+
+| Choix | Pourquoi |
+| --- | --- |
+| `_id = offer_id` dans Elasticsearch | Indexer deux fois la même offre la **remplace** au lieu de la dupliquer. Tout le reste en découle : relire trop n'est jamais grave |
+| `updated_at` comme repère | La collecte ne change `updated_at` que si le contenu change, fusion de sources comprise (promesse du contrat) : c'est le signal « à réindexer » |
+| Marge de 5 s | Deux offres écrites dans la même seconde, ou une écriture en cours pendant la lecture, ne sont pas oubliées. Relire quelques offres déjà indexées est sans effet grâce à `_id` |
+| `index:last_sync` = plus grand `updated_at` lu, pas l'heure de l'indexeur | On se repère sur les données elles-mêmes : une horloge décalée entre deux conteneurs ne fait rien rater |
+| `cache:version` n'augmente que s'il y a du neuf | La marge relit toujours quelques offres : sans ce test, le cache serait invalidé à chaque passage pour rien |
+| Comparaison de textes ISO | Les dates du contrat sont du texte ISO en UTC : l'ordre alphabétique est l'ordre chronologique. Le seuil s'arrête à la seconde, donc « …Z » et « ….123+00:00 » sont tous deux trouvés. Une date BSON est aussi acceptée, au cas où |
+| Offre refusée par Elasticsearch | Elle est journalisée avec son erreur, les autres sont indexées, et `index:last_sync` n'avance pas : l'offre est retentée au passage suivant et l'erreur reste visible tant qu'elle n'est pas corrigée |
+
+### Ce qui se passe quand un service s'arrête
+
+| Service arrêté | Effet |
+| --- | --- |
+| Redis | Avertissement dans les journaux, puis synchronisation **complète** à chaque passage. Plus lent, mais aucun doublon grâce à `_id`. Le client Redis n'attend pas : pas de réessais |
+| Clé `index:last_sync` effacée | Même chose : tout est relu une fois, puis le suivi reprend |
+| MongoDB ou Elasticsearch | Erreur journalisée, nouvel essai au passage suivant. Aucune offre perdue : MongoDB reste la référence |
+
+### Limites connues de l'indexation
+
+- **Une offre supprimée de MongoDB reste cherchable** jusqu'à la prochaine reconstruction (A3) : la synchronisation
+  ne voit que les offres présentes. Correction possible : marquer les offres supprimées au lieu de les effacer.
+- **Une offre toujours refusée bloque la progression :** tant qu'elle n'est pas corrigée, chaque passage relit tout
+  depuis le dernier `index:last_sync`. C'est voulu (l'erreur ne passe pas inaperçue), mais ça coûte des relectures.
+- **Avec les 40 offres fictives**, toutes ont le même `updated_at` : chaque passage les relit toutes (marge de 5 s),
+  sans rien changer ni invalider le cache. Avec la vraie collecte, les dates sont étalées.

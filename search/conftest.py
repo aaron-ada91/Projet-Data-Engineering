@@ -1,8 +1,10 @@
 """Réglages communs des tests de la recherche.
 
-Les tests parlent à un vrai Elasticsearch (ES_URL, par défaut http://localhost:9200) :
-en local, `docker compose up elasticsearch` suffit ; en CI, un conteneur est lancé par le workflow.
-Sans Elasticsearch, les tests sont ignorés en local, mais échouent en CI (REQUIRE_ES=1).
+Les tests parlent à de vrais services : Elasticsearch (ES_URL), MongoDB (MONGO_URI) et Redis (REDIS_URL),
+par défaut sur localhost. En local, `docker compose up -d mongo redis elasticsearch` suffit ;
+en CI, le workflow lance les trois conteneurs.
+Sans ces services, les tests sont ignorés en local, mais échouent en CI (REQUIRE_SERVICES=1).
+Chaque test travaille dans des noms jetables (index, base, base Redis n°15) : il ne touche jamais aux vraies données.
 """
 
 import json
@@ -12,41 +14,79 @@ import uuid
 from pathlib import Path
 
 import pytest
+import redis
 from elasticsearch import Elasticsearch
+from pymongo import MongoClient
 
 from indexer.mapping import index_body
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FIXTURES_DIR = REPO_ROOT / "contracts" / "fixtures"
+REQUIRED = os.environ.get("REQUIRE_SERVICES") == "1"
+WAIT_SECONDS = 90 if REQUIRED else 3
 
 
-def _connect(url: str, wait_seconds: int) -> Elasticsearch | None:
-    es = Elasticsearch(url, request_timeout=10)
-    deadline = time.monotonic() + wait_seconds
+def _wait_for(name: str, url: str, check):
+    deadline = time.monotonic() + WAIT_SECONDS
     while True:
         try:
-            es.cluster.health(wait_for_status="yellow", timeout="5s")
-            return es
+            return check()
         except Exception:
             if time.monotonic() > deadline:
-                return None
+                message = f"{name} injoignable sur {url}"
+                if REQUIRED:
+                    pytest.fail(message)
+                pytest.skip(f"{message} : lancer `docker compose up -d mongo redis elasticsearch`")
             time.sleep(2)
 
 
 @pytest.fixture(scope="session")
 def es() -> Elasticsearch:
     url = os.environ.get("ES_URL", "http://localhost:9200")
-    required = os.environ.get("REQUIRE_ES") == "1"
-    client = _connect(url, wait_seconds=90 if required else 3)
-    if client is None:
-        if required:
-            pytest.fail(f"Elasticsearch injoignable sur {url}")
-        pytest.skip(f"Elasticsearch injoignable sur {url} : lancer `docker compose up elasticsearch`")
+    client = Elasticsearch(url, request_timeout=10)
+    _wait_for("Elasticsearch", url, lambda: client.cluster.health(wait_for_status="yellow", timeout="5s"))
+    return client
+
+
+@pytest.fixture(scope="session")
+def mongo_client() -> MongoClient:
+    url = os.environ.get("MONGO_URI", "mongodb://localhost:27017")
+    client = MongoClient(url, serverSelectionTimeoutMS=2000)
+    _wait_for("MongoDB", url, lambda: client.admin.command("ping"))
     return client
 
 
 @pytest.fixture
-def offers_index(es: Elasticsearch):
+def offers_collection(mongo_client):
+    """Collection offers dans une base jetable, supprimée après le test."""
+    name = f"test_search_{uuid.uuid4().hex[:8]}"
+    yield mongo_client[name]["offers"]
+    mongo_client.drop_database(name)
+
+
+@pytest.fixture
+def redis_client() -> redis.Redis:
+    """Base Redis n°15, vidée avant et après le test : les vraies clés (base 0) ne sont jamais touchées."""
+    url = os.environ.get("REDIS_URL", "redis://localhost:6379/0").rsplit("/", 1)[0] + "/15"
+    client = redis.Redis.from_url(url, socket_connect_timeout=2)
+    _wait_for("Redis", url, client.ping)
+    client.flushdb()
+    yield client
+    client.flushdb()
+
+
+@pytest.fixture
+def alias(es):
+    """Nom d'alias jetable ; supprime après le test tous les index qu'il a désignés."""
+    name = f"test_alias_{uuid.uuid4().hex[:8]}"
+    yield name
+    # Elasticsearch 8 refuse les jokers dans une suppression : on liste, puis on supprime par nom exact.
+    for index in es.indices.get(index=f"{name}_*", allow_no_indices=True):
+        es.indices.delete(index=index)
+
+
+@pytest.fixture
+def offers_index(es):
     """Crée un index jetable avec le vrai mapping, puis le supprime après le test."""
     name = f"test_offers_{uuid.uuid4().hex[:8]}"
     es.indices.create(index=name, **index_body())

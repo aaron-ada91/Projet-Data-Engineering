@@ -1,2 +1,5 @@
 elasticsearch==8.19.3
+pymongo==4.20.3
+redis==8.2.1
+jsonschema[format-nongpl]==4.25.1
 pytest==9.2.0
