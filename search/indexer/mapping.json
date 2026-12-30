@@ -3,6 +3,17 @@
     "number_of_shards": 1,
     "number_of_replicas": 0,
     "analysis": {
+      "char_filter": {
+        "tech_symbols": {
+          "type": "mapping",
+          "mappings": ["C++ => cplusplus", "c++ => cplusplus", "C# => csharp", "c# => csharp"]
+        },
+        "ai_is_not_avoir": {
+          "type": "pattern_replace",
+          "pattern": "(?i)(?<!['’])\\bai\\b",
+          "replacement": "ia"
+        }
+      },
       "filter": {
         "fr_elision": {
           "type": "elision",
@@ -25,11 +36,13 @@
       "analyzer": {
         "french_text": {
           "type": "custom",
+          "char_filter": ["tech_symbols", "ai_is_not_avoir"],
           "tokenizer": "standard",
           "filter": ["fr_elision", "lowercase", "fr_stop", "fr_stemmer", "asciifolding"]
         },
         "french_search": {
           "type": "custom",
+          "char_filter": ["tech_symbols", "ai_is_not_avoir"],
           "tokenizer": "standard",
           "filter": ["fr_elision", "lowercase", "fr_stop", "fr_stemmer", "asciifolding", "fr_synonyms"]
         },
@@ -46,8 +59,14 @@
     "properties": {
       "schema_version": { "type": "byte", "index": false },
       "offer_id": { "type": "keyword" },
+      "all_text": {
+        "type": "text",
+        "analyzer": "french_text",
+        "search_analyzer": "french_search"
+      },
       "title": {
         "type": "text",
+        "copy_to": "all_text",
         "analyzer": "french_text",
         "search_analyzer": "french_search",
         "fields": {
@@ -56,6 +75,7 @@
       },
       "company": {
         "type": "text",
+        "copy_to": "all_text",
         "analyzer": "name_text",
         "fields": {
           "raw": { "type": "keyword" }
@@ -63,16 +83,17 @@
       },
       "description": {
         "type": "text",
+        "copy_to": "all_text",
         "analyzer": "french_text",
         "search_analyzer": "french_search"
       },
-      "city": { "type": "keyword" },
+      "city": { "type": "keyword", "copy_to": "all_text" },
       "remote": { "type": "keyword" },
-      "contract_type": { "type": "keyword" },
+      "contract_type": { "type": "keyword", "copy_to": "all_text" },
       "duration_months": { "type": "byte" },
       "start_date": { "type": "date", "format": "strict_date" },
       "salary_monthly_eur": { "type": "float" },
-      "skills": { "type": "keyword" },
+      "skills": { "type": "keyword", "copy_to": "all_text" },
       "published_at": { "type": "date", "format": "strict_date" },
       "sources": {
         "type": "object",

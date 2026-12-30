@@ -42,7 +42,8 @@ def test_unknown_field_in_sources_is_refused(es, offers_index, valid_offers):
 def test_every_contract_field_is_mapped(valid_offers):
     """Le mapping couvre exactement les champs du contrat : ni oubli, ni champ en trop."""
     properties = index_body()["mappings"]["properties"]
-    assert set(properties) == set(valid_offers[0])
+    # all_text est interne à l'index : rempli par copy_to, il n'existe ni dans MongoDB ni dans les réponses.
+    assert set(properties) - {"all_text"} == set(valid_offers[0])
     assert set(properties["sources"]["properties"]) == set(valid_offers[0]["sources"][0])
 
 
@@ -85,6 +86,23 @@ def test_synonyms_ignore_accents(es, offers_index):
     assert with_accent == without_accent
     engineer = tokens(es, offers_index, "engineer")[0]
     assert engineer in with_accent  # « data engineer » ajouté par le synonyme
+
+
+@pytest.mark.parametrize("text", ["AI", "ai", "Ai", "IA"])
+def test_ai_is_understood_as_ia(es, offers_index, text):
+    assert tokens(es, offers_index, text) == ["ia"]
+
+
+def test_verb_avoir_is_still_a_stop_word(es, offers_index):
+    assert tokens(es, offers_index, "j'ai") == []
+    assert tokens(es, offers_index, "maison") == tokens(es, offers_index, "maisons")  # « ai » dans un mot : intact
+
+
+@pytest.mark.parametrize("text, expected", [("C++", "cplusplus"), ("c++,", "cplusplus"), ("C#", "csharp")])
+def test_cpp_and_csharp_survive_in_text(es, offers_index, text, expected):
+    [token] = tokens(es, offers_index, text)
+    assert [token] == tokens(es, offers_index, expected)
+    assert [token] != tokens(es, offers_index, "c")
 
 
 def test_synonym_file_is_parsed():

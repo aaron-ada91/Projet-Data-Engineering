@@ -37,12 +37,13 @@ réindexer. Le mode strict rend toute erreur de format visible immédiatement.
 
 | Champ | Type | Pourquoi |
 | --- | --- | --- |
-| `title` | `text`, analyzer français | Recherche plein texte. Le titre sera renforcé (×3) dans la requête |
+| `title` | `text`, analyzer français | Recherche plein texte. Le titre est renforcé (×3) dans la requête |
+| `all_text` | `text`, analyzer français | Champ interne rempli par `copy_to` : titre, description, employeur, ville, contrat et compétences réunis, pour chercher partout à la fois (voir A4). Absent de MongoDB et des réponses |
 | `title.suggest` | `search_as_you_type` | Autocomplétion : Elasticsearch crée des sous-champs de préfixes et de paires de mots |
 | `description` | `text`, analyzer français | Recherche plein texte sur le contenu de l'offre |
 | `company` | `text` (sans racinisation) + `company.raw` en `keyword` | Chercher « nova » trouve « Nova Data » ; `raw` sert à compter par employeur |
 | `city`, `remote`, `contract_type` | `keyword` | Valeurs exactes pour filtrer et compter. En `text`, « Le Havre » serait découpé en « le » et « havre », et les agrégations seraient refusées par défaut |
-| `skills` | `keyword` | Comme ci-dessus, et garde « c++ » et « c# » intacts : l'analyzer texte les efface complètement |
+| `skills` | `keyword` | Comme ci-dessus : « power bi » est compté entier, « c++ » et « c# » restent intacts |
 | `sources.source` | `keyword` | Filtrer et compter par site source |
 | `sources.source_id`, `sources.url`, `sources.first_seen_at` | non indexés (`index: false`) | Affichage seulement : rien à chercher dessus, l'index reste plus léger |
 | `duration_months` | `byte` | Entier de 1 à 24 : le plus petit type entier suffit. Filtre par intervalle |
@@ -59,6 +60,8 @@ une réplique ne pourrait être placée nulle part et l'index resterait en état
 
 `french_text`, utilisé à l'indexation, applique dans l'ordre :
 
+0. deux remplacements avant le découpage : « c++ » devient `cplusplus` et « c# » devient `csharp` (le découpage
+   effacerait les symboles) ; « AI » devient « ia », sauf après une apostrophe (« j'ai » reste le verbe avoir) ;
 1. `standard` : découpage en mots ;
 2. élision : « l'ingénieur » devient « ingénieur » ;
 3. minuscules ;
@@ -82,7 +85,9 @@ GET offers/_analyze
 | l'ingénieure | `ingenieur` |
 | données, donnees | `done` |
 | statistiques | `statist` |
-| c++ | aucun jeton |
+| C++, c# | `cplusplus`, `csharp` (racinisés de la même façon dans la requête) |
+| AI, ai, IA | `ia` |
+| j'ai | aucun jeton |
 
 ### Synonymes, à la recherche seulement
 
@@ -93,8 +98,9 @@ GET offers/_analyze
   pas de modifier les documents, seulement de reconstruire l'index (A3).
 - **En dernier dans la chaîne :** les règles passent par le même traitement que la requête, donc
   « ingenieur donnees » sans accents déclenche aussi la règle « ingénieur données ».
-- **Piège rencontré :** un mot vide dans une règle la rend invalide. « ai » (anglais) est aussi le verbe avoir
-  en français, et « scientifique de données » contient « de » : ces deux termes ont été retirés.
+- **Pièges rencontrés :** un mot vide dans une règle la rend invalide : « scientifique de données » contient « de »
+  et a été retiré. « ai » est aussi un mot vide (le verbe avoir) : une recherche « AI » ne trouvait rien. L'analyzer
+  le transforme maintenant en « ia », ce qui déclenche aussi la règle « ia » ⇔ « intelligence artificielle ».
 
 ### Limites connues du mapping
 
@@ -103,8 +109,6 @@ GET offers/_analyze
   pour les métiers courants, ou un synonyme.
 - **Textes en anglais :** une partie des offres (et 10 des 40 offres fictives) est en anglais, et l'analyzer
   français les racinise mal. Correction possible : détecter la langue et ajouter un champ `description_en`.
-- **« c++ » ou « c# » tapés dans la barre de recherche** ne trouvent rien dans le texte : la requête devra
-  aussi chercher la valeur exacte dans `skills` (A4).
 
 ## Indexation depuis MongoDB (A2)
 
@@ -177,6 +181,10 @@ cd search && python -m indexer.rebuild
 On s'en sert quand l'index a été supprimé, ou quand le mapping, l'analyzer ou les synonymes ont changé : le type
 d'un champ déjà créé ne se modifie pas, il faut réindexer.
 
+**À ne pas oublier après un changement de `mapping.json` :** l'indexeur continue de remplir l'index existant avec
+l'ancien mapping. Une recherche sur un champ que cet index ne connaît pas renvoie 0 résultat, **sans erreur**
+(constaté pendant A4 avec `all_text`).
+
 ### Les étapes
 
 1. **Repère :** noter le plus grand `updated_at` de MongoDB, avant de commencer.
@@ -214,3 +222,47 @@ d'un champ déjà créé ne se modifie pas, il faut réindexer.
 - **Place disque :** les deux index coexistent pendant le chargement. Sans effet pour quelques centaines d'offres.
 - **Tout est relu :** le temps augmente avec le nombre d'offres. Pour un million d'offres, il faudrait charger en
   parallèle.
+
+## Recherche, filtres et compteurs (A4)
+
+Fichier : `search/api/query_builder.py`. Il transforme les paramètres de `/search` en requête Elasticsearch, puis le
+résultat au format de `contracts/fixtures/search_response.json`. Il ne fait aucun appel réseau : l'API (A6) s'en charge.
+
+### Une requête en trois morceaux
+
+| Morceau | Rôle | Effet sur le score |
+| --- | --- | --- |
+| `must` sur `all_text` | Décide quelles offres sortent | Oui |
+| `should` sur `title`, ×3 | Fait remonter les offres dont le titre correspond | Oui |
+| `filter` : ville, contrat, télétravail, compétences, durée | Garde ou écarte, oui ou non | **Aucun**, et Elasticsearch peut le mettre en cache |
+
+Le score est calculé par BM25 : un mot compte plus s'il est rare dans l'index, s'il revient souvent dans l'offre et si
+le champ est court.
+
+### Choix à justifier
+
+| Choix | Pourquoi |
+| --- | --- |
+| Champ `all_text` | Dans « stage data python Paris », « Paris » est dans la ville, « python » dans les compétences et « data » dans le titre. En cherchant champ par champ, on ne peut pas exiger que tous les mots soient présents dans l'offre |
+| `minimum_should_match: 3<75%` | Jusqu'à 3 mots, tous sont exigés ; au-delà, 75 % suffisent. Si un seul mot suffisait, « stage data Paris » renverrait les 40 offres sur 40 (mesuré). Si tous étaient toujours exigés, une requête longue ne trouverait souvent rien |
+| Titre ×3 | Une offre titrée « Data Engineer » est plus pertinente qu'une offre qui cite ces mots. Valeur de départ, à régler sur les vraies offres (I3) |
+| Villes, contrats, télétravail : **OU** ; compétences : **ET** | Une offre n'a qu'une ville : Paris ET Lyon ne donnerait rien. Elle a plusieurs compétences : cocher python et docker, c'est vouloir les deux |
+| Compteurs sur les résultats filtrés | C'est le comportement de l'exemple du contrat : avec le filtre « stage », il ne reste que `stage: 36` |
+| Tri : score, puis date, puis `offer_id` | `offer_id` départage les ex aequo. Sans lui, une offre pourrait apparaître sur deux pages, ou sur aucune |
+| Sans texte : les plus récentes d'abord | Toutes les offres ont alors le même score, donc c'est la date qui classe |
+| 50 offres par page au plus, 10 000 au total | 50 est fixé par le contrat, 10 000 est la limite d'Elasticsearch pour ce type de pagination |
+
+### Comment les compteurs sont vérifiés
+
+Les tests recalculent chaque compteur en Python, sans Elasticsearch, pour 11 combinaisons de filtres, et comparent.
+Ils comparent aussi le total et les compteurs avec l'exemple écrit par Célya dans le contrat.
+Les compteurs sont exacts parce que l'index n'a qu'un shard : avec plusieurs, l'agrégation `terms` peut être approchée.
+
+### Limites connues de la recherche
+
+- **Cocher « Paris » fait disparaître les autres villes des compteurs.** Pour en ajouter une, il faut décocher.
+  Correction possible : calculer chaque compteur sans son propre filtre (`post_filter`), en changeant l'exemple du contrat.
+- **Une offre sans durée connue disparaît dès qu'on filtre par durée.** On préfère ne pas promettre une durée inconnue.
+- **« télétravail » tapé dans la barre** ne cherche que ce mot dans le texte : l'information fiable est le filtre.
+- **Une requête faite seulement de mots vides** (« de la ») ne trouve rien.
+- **Fautes de frappe, suggestions et surlignage** arrivent en A5 ; `highlight` est vide pour l'instant.
