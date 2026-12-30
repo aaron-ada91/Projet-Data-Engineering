@@ -2,7 +2,8 @@
 # Une ligne = des termes équivalents, séparés par des virgules. Les lignes vides et # sont ignorées.
 # Les termes passent par le même analyzer que la requête : accents, pluriels et majuscules n'ont pas d'importance.
 # Après une modification, reconstruire l'index pour la prendre en compte.
-# Attention : un mot vide dans un terme (« ai » = verbe avoir, « de », « la »...) rend la règle invalide.
+# Attention : un mot vide dans un terme (« de », « la »...) rend la règle invalide.
+# « ai » est déjà transformé en « ia » par l'analyzer : inutile de l'ajouter ici.
 
 ia, intelligence artificielle, artificial intelligence
 ml, machine learning, apprentissage automatique

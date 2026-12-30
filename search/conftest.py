@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 import redis
-from elasticsearch import Elasticsearch
+from elasticsearch import Elasticsearch, helpers
 from pymongo import MongoClient
 
 from indexer.mapping import index_body
@@ -94,6 +94,17 @@ def offers_index(es):
     """Crée un index jetable avec le vrai mapping, puis le supprime après le test."""
     name = f"test_offers_{uuid.uuid4().hex[:8]}"
     es.indices.create(index=name, **index_body())
+    yield name
+    es.indices.delete(index=name, ignore_unavailable=True)
+
+
+@pytest.fixture(scope="module")
+def loaded_index(es, valid_offers):
+    """Index jetable contenant les 40 offres fictives, partagé par les tests qui ne font que lire."""
+    name = f"test_offers_{uuid.uuid4().hex[:8]}"
+    es.indices.create(index=name, **index_body())
+    actions = ({"_index": name, "_id": o["offer_id"], "_source": o} for o in valid_offers)
+    helpers.bulk(es, actions, refresh=True)
     yield name
     es.indices.delete(index=name, ignore_unavailable=True)
 
