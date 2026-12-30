@@ -25,7 +25,7 @@ from redis.retry import Retry
 from elasticsearch import Elasticsearch, helpers
 from pymongo import ASCENDING, MongoClient
 
-from indexer.es_index import ensure_alias
+from indexer.es_index import current_index, ensure_alias
 
 log = logging.getLogger("indexer")
 
@@ -70,6 +70,12 @@ def changed_since(threshold: datetime) -> dict:
     return {"$or": [{"updated_at": {"$gte": as_text}}, {"updated_at": {"$gte": threshold}}]}
 
 
+def log_refused(errors: list[dict]) -> None:
+    for error in errors:
+        item = error.get("index", {})
+        log.error("Offre %s refusée par Elasticsearch : %s", item.get("_id"), item.get("error"))
+
+
 class Indexer:
     def __init__(self, offers, es: Elasticsearch, cache: redis.Redis | None, alias: str):
         self.offers = offers
@@ -89,7 +95,7 @@ class Indexer:
             return None
         return parse_time(value.decode()) if value else None
 
-    def _write_progress(self, last_sync: datetime, has_news: bool) -> None:
+    def write_progress(self, last_sync: datetime, has_news: bool) -> None:
         if self.cache is None:
             return
         try:
@@ -103,8 +109,9 @@ class Indexer:
 
     def sync_once(self) -> dict:
         """Une passe ; renvoie indexed (écrites), new (plus récentes que last_sync), errors."""
-        ensure_alias(self.es, self.alias)
-        last_sync = self._read_last_sync()
+        index, just_created = ensure_alias(self.es, self.alias)
+        # Un index neuf est vide : index:last_sync décrit l'ancien, on l'ignore et on recharge tout.
+        last_sync = None if just_created else self._read_last_sync()
         query = {} if last_sync is None else changed_since(last_sync - SAFETY_MARGIN)
 
         documents = list(self.offers.find(query).sort("updated_at", ASCENDING))
@@ -115,10 +122,12 @@ class Indexer:
         actions = (
             {"_index": self.alias, "_id": d["offer_id"], "_source": to_es_document(d)} for d in documents
         )
-        indexed, errors = helpers.bulk(self.es, actions, raise_on_error=False, refresh="wait_for")
-        for error in errors:
-            item = error.get("index", {})
-            log.error("Offre %s refusée par Elasticsearch : %s", item.get("_id"), item.get("error"))
+        # require_alias : si l'index vient d'être supprimé, l'écriture est refusée. Sinon Elasticsearch créerait
+        # tout seul un index « offers » avec un mapping deviné.
+        indexed, errors = helpers.bulk(
+            self.es, actions, raise_on_error=False, refresh="wait_for", require_alias=True
+        )
+        log_refused(errors)
 
         newest = max(parse_time(d["updated_at"]) for d in documents)
         new = sum(1 for d in documents if last_sync is None or parse_time(d["updated_at"]) > last_sync)
@@ -127,8 +136,12 @@ class Indexer:
             # On n'avance pas : les offres refusées seront retentées au prochain passage, et l'erreur
             # reste visible dans les journaux tant qu'elle n'est pas corrigée.
             log.error("%d offre(s) refusée(s) : index:last_sync n'avance pas", len(errors))
+        elif current_index(self.es, self.alias) != index:
+            # Une reconstruction a basculé l'alias pendant ce passage : ces offres sont peut-être dans
+            # l'ancien index. On garde le repère posé par la reconstruction, le prochain passage les relira.
+            log.info("Index remplacé pendant la synchronisation : index:last_sync n'avance pas")
         else:
-            self._write_progress(newest, has_news=new > 0)
+            self.write_progress(newest, has_news=new > 0)
 
         log.info("%d offre(s) indexée(s), dont %d nouvelle(s) ou modifiée(s)", indexed, new)
         return {"indexed": indexed, "new": new, "errors": len(errors)}

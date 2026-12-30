@@ -66,8 +66,12 @@ def offers_collection(mongo_client):
 
 @pytest.fixture
 def redis_client() -> redis.Redis:
-    """Base Redis n°15, vidée avant et après le test : les vraies clés (base 0) ne sont jamais touchées."""
-    url = os.environ.get("REDIS_URL", "redis://localhost:6379/0").rsplit("/", 1)[0] + "/15"
+    """Base Redis n°15, vidée avant et après le test : les vraies clés (base 0) ne sont jamais touchées.
+
+    TEST_REDIS_DB permet d'en choisir une autre pour lancer plusieurs fichiers de tests en parallèle.
+    """
+    url = os.environ.get("REDIS_URL", "redis://localhost:6379/0").rsplit("/", 1)[0]
+    url += "/" + os.environ.get("TEST_REDIS_DB", "15")
     client = redis.Redis.from_url(url, socket_connect_timeout=2)
     _wait_for("Redis", url, client.ping)
     client.flushdb()
