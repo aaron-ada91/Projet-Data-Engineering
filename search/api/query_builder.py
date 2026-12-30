@@ -1,14 +1,14 @@
-"""Construction de la requête Elasticsearch de /search et mise en forme de sa réponse.
+"""Construction des requêtes Elasticsearch de /search et /suggest, et mise en forme de leurs réponses.
 
-Aucun appel réseau ici : des paramètres en entrée, un dictionnaire en sortie. L'API (A6) fait l'appel.
-
-    es.search(index="offers", **build_search(params))  ->  format_response(resultat, params)
+Aucun appel réseau ici : des paramètres en entrée, un dictionnaire en sortie. C'est service.py qui appelle
+Elasticsearch, dans cet ordre : correction des fautes, recherche.
 
 - Le texte (q) décide quelles offres sortent et calcule leur score.
 - Les filtres répondent oui ou non, sans toucher au score.
 - Les compteurs portent sur les offres trouvées, texte et filtres compris.
 """
 
+import re
 from dataclasses import dataclass, field
 
 SORTS = ("relevance", "date")
@@ -22,6 +22,14 @@ MINIMUM_SHOULD_MATCH = "3<75%"
 
 # Compteurs renvoyés et nombre maximal de valeurs pour chacun.
 FACETS = {"city": 50, "remote": 10, "contract_type": 10, "skills": 30}
+
+# Fautes de frappe : on ne corrige ni les mots de 1 ou 2 lettres, ni au-delà des 12 premiers mots.
+MIN_CORRECTED_LENGTH = 3
+MAX_CORRECTED_WORDS = 12
+
+MIN_SUGGEST_LENGTH = 2
+MAX_SUGGESTIONS = 8
+GENDER_MARK = re.compile(r"\s*[(\[]?\b[HF]\s*/\s*[HF]\b[)\]]?", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -100,9 +108,27 @@ def sort_clauses(sort: str) -> list[dict]:
     return [newest, best, tie_breaker] if sort == "date" else [best, newest, tie_breaker]
 
 
+def highlight(q: str) -> dict:
+    """Entoure les mots trouvés de <mark> dans le titre entier et dans 2 extraits de la description."""
+    return {
+        # Le texte des offres vient du web : « html » neutralise ses balises, seuls nos <mark> sont actifs.
+        "encoder": "html",
+        "pre_tags": ["<mark>"],
+        "post_tags": ["</mark>"],
+        # La requête porte sur all_text, mais on surligne title et description.
+        "require_field_match": False,
+        # Le texte seul : une ville ou une compétence cochée dans les filtres n'est pas surlignée.
+        "highlight_query": {"bool": text_query(q)},
+        "fields": {
+            "title": {"number_of_fragments": 0},
+            "description": {"number_of_fragments": 2, "fragment_size": 160},
+        },
+    }
+
+
 def build_search(params: SearchParams) -> dict:
     """Renvoie les arguments à passer à es.search()."""
-    return {
+    request = {
         "query": {"bool": {**text_query(params.q), "filter": filters(params)}},
         "aggs": {name: {"terms": {"field": name, "size": size}} for name, size in FACETS.items()},
         "sort": sort_clauses(params.sort),
@@ -111,6 +137,9 @@ def build_search(params: SearchParams) -> dict:
         "track_total_hits": True,
         "track_scores": True,
     }
+    if params.q.strip():
+        request["highlight"] = highlight(params.q)
+    return request
 
 
 def format_response(result, params: SearchParams) -> dict:
@@ -130,3 +159,85 @@ def format_response(result, params: SearchParams) -> dict:
             for name in FACETS
         },
     }
+
+
+# --- Correction des fautes de frappe ----------------------------------------------------------------
+
+def words_to_check(q: str) -> list[str]:
+    words = [w for w in re.findall(r"\w+", q) if len(w) >= MIN_CORRECTED_LENGTH and not w.isdigit()]
+    return list(dict.fromkeys(words))[:MAX_CORRECTED_WORDS]
+
+
+def build_correction(q: str) -> dict | None:
+    """Pour chaque mot : trouve-t-il des offres à lui seul ? Et quel mot de l'index lui ressemble ?
+
+    Une faute (lettre oubliée, ajoutée, changée ou deux lettres inversées) est admise dès 3 lettres, deux dès
+    6 lettres. La première lettre doit être juste.
+    """
+    words = words_to_check(q)
+    if not words:
+        return None
+    suggest, found = {}, {}
+    for i, word in enumerate(words):
+        # zero_terms_query : un mot vide (« avec ») n'est pas une faute.
+        found[f"w{i}"] = {"match": {"all_text": {"query": word, "zero_terms_query": "all"}}}
+        for name, max_edits, min_length in (("one", 1, MIN_CORRECTED_LENGTH), ("two", 2, 6)):
+            suggest[f"w{i}_{name}"] = {
+                "text": word,
+                "term": {
+                    "field": "all_text.words",
+                    "suggest_mode": "missing",
+                    "max_edits": max_edits,
+                    "min_word_length": min_length,
+                    "prefix_length": 1,
+                    "size": 1,
+                },
+            }
+    return {"size": 0, "aggs": {"found": {"filters": {"filters": found}}}, "suggest": suggest}
+
+
+def apply_correction(q: str, result) -> str:
+    """Remplace dans q les mots qui ne trouvent rien par le mot le plus proche de l'index."""
+    found = result["aggregations"]["found"]["buckets"]
+    corrections = {}
+    for i, word in enumerate(words_to_check(q)):
+        if found[f"w{i}"]["doc_count"] > 0:
+            continue
+        for name in ("one", "two"):
+            options = [option for entry in result["suggest"][f"w{i}_{name}"] for option in entry["options"]]
+            if options:
+                corrections[word] = options[0]["text"]
+                break
+    return re.sub(r"\w+", lambda match: corrections.get(match.group(), match.group()), q)
+
+
+# --- Suggestions pendant la frappe ------------------------------------------------------------------
+
+def build_suggest(q: str) -> dict:
+    """Titres contenant tous les mots tapés, le dernier pouvant être incomplet."""
+    q = q.strip()
+    if len(q) < MIN_SUGGEST_LENGTH:
+        raise ValueError(f"q doit contenir au moins {MIN_SUGGEST_LENGTH} caractères")
+    return {
+        "query": {
+            "multi_match": {
+                "query": q,
+                "type": "bool_prefix",
+                "operator": "and",
+                "fields": ["title.suggest", "title.suggest._2gram", "title.suggest._3gram"],
+            }
+        },
+        # Un seul résultat par titre : dix offres « Stage Data Engineer » font une seule suggestion.
+        "collapse": {"field": "title.raw"},
+        # Un peu plus que nécessaire : des titres deviennent identiques une fois « (H/F) » retiré.
+        "size": MAX_SUGGESTIONS * 3,
+        "source": ["title"],
+    }
+
+
+def format_suggestions(result) -> dict:
+    titles = {}
+    for hit in result["hits"]["hits"]:
+        title = " ".join(GENDER_MARK.sub(" ", hit["_source"]["title"]).split())
+        titles.setdefault(title.casefold(), title)
+    return {"suggestions": list(titles.values())[:MAX_SUGGESTIONS]}
