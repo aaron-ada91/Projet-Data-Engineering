@@ -12,6 +12,8 @@ pip install -r search/requirements.txt
 python tools/seed_mongo.py                   # charge les 40 offres fictives dans MongoDB
 cd search && python -m indexer.sync --once   # les indexe dans Elasticsearch (sans --once : toutes les 60 s)
 
+cd search && python -m indexer.rebuild       # reconstruit tout l'index depuis MongoDB
+
 pytest search -q                             # depuis la racine du dépôt
 ```
 
@@ -125,8 +127,9 @@ Fichiers : `tools/seed_mongo.py` (offres fictives), `search/indexer/sync.py` (in
 À chaque passage (toutes les `SYNC_INTERVAL_SECONDS`, 60 s par défaut) :
 
 1. **L'alias `offers` existe-t-il ?** Sinon, création de l'index `offers_AAAAMMJJHHMMSS` avec le mapping, et de
-   l'alias qui le désigne. L'API cherchera toujours dans `offers`, jamais dans l'index daté : la reconstruction
-   (A3) pourra remplir un nouvel index à côté, puis basculer l'alias sans coupure.
+   l'alias qui le désigne. L'API cherche toujours dans `offers`, jamais dans l'index daté : la reconstruction
+   peut remplir un nouvel index à côté, puis basculer l'alias sans coupure. Un index neuf est vide : dans ce cas,
+   `index:last_sync` est ignoré et toutes les offres sont rechargées.
 2. **Où en était-on ?** Lecture de `index:last_sync` dans Redis : le plus grand `updated_at` déjà indexé.
 3. **Lecture des nouveautés :** les offres dont `updated_at` est au moins égal à `index:last_sync` moins 5 s.
    Grâce à l'index `offer_updated_at`, MongoDB ne parcourt pas toute la collection.
@@ -162,3 +165,52 @@ Fichiers : `tools/seed_mongo.py` (offres fictives), `search/indexer/sync.py` (in
   depuis le dernier `index:last_sync`. C'est voulu (l'erreur ne passe pas inaperçue), mais ça coûte des relectures.
 - **Avec les 40 offres fictives**, toutes ont le même `updated_at` : chaque passage les relit toutes (marge de 5 s),
   sans rien changer ni invalider le cache. Avec la vraie collecte, les dates sont étalées.
+
+## Reconstruction de l'index depuis MongoDB (A3)
+
+Fichier : `search/indexer/rebuild.py`. Une seule commande, sans aucune requête vers le site source :
+
+```bash
+cd search && python -m indexer.rebuild
+```
+
+On s'en sert quand l'index a été supprimé, ou quand le mapping, l'analyzer ou les synonymes ont changé : le type
+d'un champ déjà créé ne se modifie pas, il faut réindexer.
+
+### Les étapes
+
+1. **Repère :** noter le plus grand `updated_at` de MongoDB, avant de commencer.
+2. **Nouvel index** `offers_AAAAMMJJHHMMSS`, à côté de l'ancien qui continue de répondre aux recherches.
+3. **Chargement** de toutes les offres de MongoDB.
+4. **Vérification :** autant de documents dans l'index que d'offres lues, et aucune offre refusée.
+5. **Bascule de l'alias** `offers` : retrait de l'ancien index et ajout du nouveau dans une seule opération.
+6. **Suivi :** `index:last_sync` reçoit le repère de l'étape 1 et `cache:version` augmente.
+7. **Nettoyage :** suppression de l'ancien index et de ceux laissés par une reconstruction interrompue.
+
+### Choix à justifier
+
+| Choix | Pourquoi |
+| --- | --- |
+| Un alias plutôt qu'un index supprimé puis recréé | Sans alias, la recherche répondrait une erreur ou des résultats partiels pendant tout le chargement. Testé : des recherches en continu pendant trois reconstructions trouvent toujours 40 offres |
+| Vérifier **avant** de basculer | Au moindre problème, le nouvel index est supprimé et l'ancien reste en service : une reconstruction ratée ne casse jamais la recherche |
+| Refuser si MongoDB est vide | Une mauvaise base ou un volume effacé viderait sinon la recherche sans prévenir |
+| Repère pris **avant** le chargement | Une offre modifiée pendant la reconstruction a un `updated_at` plus récent : la synchronisation suivante la relit |
+| `cache:version` augmente toujours | Le classement a pu changer (nouveaux synonymes, nouveau mapping) même si les offres sont identiques |
+
+### Reconstruction et synchronisation en même temps
+
+- **L'index est supprimé alors que `index:last_sync` existe encore :** la synchronisation recharge tout au lieu de
+  repartir du repère. Sans cette règle, l'index recréé ne contenait que les dernières offres, sans aucune erreur
+  (défaut trouvé et corrigé pendant A3, avec un test).
+- **L'alias bascule pendant une synchronisation :** elle a peut-être écrit dans l'ancien index, donc elle n'avance pas
+  `index:last_sync` ; le passage suivant relit ces offres.
+- **L'index disparaît pendant une écriture :** l'option `require_alias` fait échouer l'écriture. Sans elle,
+  Elasticsearch créerait lui-même un index `offers` avec un mapping deviné.
+
+### Limites connues de la reconstruction
+
+- **Une seule à la fois :** deux reconstructions simultanées se supprimeraient leurs index. Correction possible :
+  un verrou dans Redis.
+- **Place disque :** les deux index coexistent pendant le chargement. Sans effet pour quelques centaines d'offres.
+- **Tout est relu :** le temps augmente avec le nombre d'offres. Pour un million d'offres, il faudrait charger en
+  parallèle.

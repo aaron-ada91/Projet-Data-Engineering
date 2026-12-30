@@ -95,6 +95,18 @@ def test_lost_last_sync_reindexes_everything_without_duplicate(indexer, es, alia
     assert es_count(es, alias) == 40
 
 
+def test_deleted_index_is_refilled_completely(indexer, es, alias, seeded, valid_offers):
+    """Index supprimé mais index:last_sync toujours dans Redis : il ne faut pas repartir de last_sync."""
+    seeded.update_one({"offer_id": valid_offers[0]["offer_id"]}, {"$set": {"updated_at": now_iso()}})
+    indexer.sync_once()
+    [real_index] = es.indices.get_alias(name=alias)
+    es.indices.delete(index=real_index)
+
+    indexer.sync_once()
+
+    assert es_count(es, alias) == 40
+
+
 def test_sync_works_without_redis(seeded, es, alias):
     dead_redis = redis_client("redis://localhost:1/0")  # aucun Redis sur ce port
     indexer = Indexer(seeded, es, dead_redis, alias)
