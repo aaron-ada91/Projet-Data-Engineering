@@ -40,6 +40,8 @@ réindexer. Le mode strict rend toute erreur de format visible immédiatement.
 | `title` | `text`, analyzer français | Recherche plein texte. Le titre est renforcé (×3) dans la requête |
 | `all_text` | `text`, analyzer français | Champ interne rempli par `copy_to` : titre, description, employeur, ville, contrat et compétences réunis, pour chercher partout à la fois (voir A4). Absent de MongoDB et des réponses |
 | `title.suggest` | `search_as_you_type` | Autocomplétion : Elasticsearch crée des sous-champs de préfixes et de paires de mots |
+| `title.raw` | `keyword` | Titre entier, pour ne proposer chaque suggestion qu'une fois |
+| `all_text.words` | `text` sans racinisation | Les mots tels qu'ils sont écrits, pour proposer une correction : « python », pas une racine |
 | `description` | `text`, analyzer français | Recherche plein texte sur le contenu de l'offre |
 | `company` | `text` (sans racinisation) + `company.raw` en `keyword` | Chercher « nova » trouve « Nova Data » ; `raw` sert à compter par employeur |
 | `city`, `remote`, `contract_type` | `keyword` | Valeurs exactes pour filtrer et compter. En `text`, « Le Havre » serait découpé en « le » et « havre », et les agrégations seraient refusées par défaut |
@@ -226,7 +228,7 @@ l'ancien mapping. Une recherche sur un champ que cet index ne connaît pas renvo
 ## Recherche, filtres et compteurs (A4)
 
 Fichier : `search/api/query_builder.py`. Il transforme les paramètres de `/search` en requête Elasticsearch, puis le
-résultat au format de `contracts/fixtures/search_response.json`. Il ne fait aucun appel réseau : l'API (A6) s'en charge.
+résultat au format de `contracts/fixtures/search_response.json`. Il ne fait aucun appel réseau : c'est `search/api/service.py` qui appelle Elasticsearch.
 
 ### Une requête en trois morceaux
 
@@ -265,4 +267,59 @@ Les compteurs sont exacts parce que l'index n'a qu'un shard : avec plusieurs, l'
 - **Une offre sans durée connue disparaît dès qu'on filtre par durée.** On préfère ne pas promettre une durée inconnue.
 - **« télétravail » tapé dans la barre** ne cherche que ce mot dans le texte : l'information fiable est le filtre.
 - **Une requête faite seulement de mots vides** (« de la ») ne trouve rien.
-- **Fautes de frappe, suggestions et surlignage** arrivent en A5 ; `highlight` est vide pour l'instant.
+
+## Fautes de frappe, suggestions et surlignage (A5)
+
+Fichiers : `search/api/query_builder.py` (requêtes) et `search/api/service.py` (appels : `search_offers` et
+`suggest_titles`, que l'API utilisera en A6).
+
+### Tolérance aux fautes de frappe
+
+Avant de chercher, une petite requête pose deux questions pour chaque mot de 3 lettres ou plus :
+
+1. **Ce mot trouve-t-il des offres à lui seul ?** Si oui, on n'y touche pas.
+2. **Sinon, quel mot de l'index lui ressemble ?** (`term suggester` d'Elasticsearch.) Une faute est admise dès
+   3 lettres, deux dès 6 lettres ; deux lettres inversées comptent pour une faute. La première lettre doit être juste.
+
+La recherche normale part ensuite avec le texte corrigé : « ingenieur dta » devient « ingenieur data ».
+
+**Pourquoi pas `fuzziness: AUTO`, la méthode habituelle ?** Elle élargit **tous** les mots, même justes. Mesuré avant
+de choisir, sur trois offres de test :
+
+| Requête | `fuzziness: AUTO` | Correction des mots inconnus |
+| --- | --- | --- |
+| Paris | Trouve aussi une offre de Lyon, **en premier**, à cause de « parc » et « part » | Seulement l'offre de Paris |
+| ingenieur dta | Rien : la règle de synonymes « ingénieur data » ne reconnaît pas « dta » | Les offres Data Engineer |
+| pyhton | Trouve « python » | Trouve « python » |
+
+Les compteurs restent justes eux aussi, puisqu'aucune offre sans rapport n'entre dans les résultats.
+
+Quand un mot a été corrigé, la réponse contient un champ de plus, `corrected_q`, pour que l'interface puisse afficher
+« Résultats pour… ». Ce champ facultatif n'est pas dans l'exemple du contrat ; il est absent s'il n'y a pas de correction.
+
+### Surlignage
+
+Les mots trouvés sont entourés de `<mark>` dans le titre et dans deux extraits de la description.
+
+- **Il suit l'analyzer :** « ingenieur » surligne « Ingénieurs », « IA » surligne « AI ».
+- **Sécurité :** le texte des offres vient du web. `encoder: html` neutralise ses balises (`<script>` devient
+  `&lt;script&gt;`) : seuls nos `<mark>` sont actifs. C'est aussi pourquoi « H/F » arrive sous la forme `H&#x2F;F`,
+  que le navigateur affiche normalement.
+- **Le texte seul est surligné**, pas les filtres cochés.
+
+### Suggestions
+
+`title.suggest` est de type `search_as_you_type` : Elasticsearch prépare les débuts de mots à l'indexation, donc la
+réponse est rapide à chaque lettre tapée. Tous les mots tapés doivent être dans le titre, le dernier peut être
+incomplet : « data eng » propose « Stage Data Engineer ». Il faut 2 caractères au moins, et 8 suggestions sortent au
+plus. Les titres identiques, avec ou sans « (H/F) », ne sont proposés qu'une fois.
+
+### Limites connues d'A5
+
+- **Un mot juste mais absent de l'index peut être « corrigé » à tort :** « scala » deviendrait « scale » si seul ce mot
+  était présent. `corrected_q` sert à le montrer à l'utilisateur.
+- **Une faute déjà présente dans une offre** n'est pas corrigée : pour l'index, ce mot existe.
+- **La première lettre doit être juste :** « oython » ne trouve pas « python ». L'autoriser ajouterait beaucoup de
+  corrections absurdes.
+- **Une correction s'affiche sans accents**, comme les mots sont indexés.
+- **Les suggestions ne corrigent pas les fautes** et ne viennent que des titres.

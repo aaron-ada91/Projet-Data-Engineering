@@ -62,7 +62,10 @@
       "all_text": {
         "type": "text",
         "analyzer": "french_text",
-        "search_analyzer": "french_search"
+        "search_analyzer": "french_search",
+        "fields": {
+          "words": { "type": "text", "analyzer": "name_text" }
+        }
       },
       "title": {
         "type": "text",
@@ -70,6 +73,7 @@
         "analyzer": "french_text",
         "search_analyzer": "french_search",
         "fields": {
+          "raw": { "type": "keyword" },
           "suggest": { "type": "search_as_you_type", "analyzer": "name_text" }
         }
       },
